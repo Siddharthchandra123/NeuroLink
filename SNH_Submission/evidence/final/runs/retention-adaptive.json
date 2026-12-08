@@ -1,0 +1,341 @@
+{
+  "category": "retrieval",
+  "case": "retention",
+  "path": "adaptive",
+  "prompt": "According to the runtime guide, what is the telemetry retention window?",
+  "rubric": [
+    "48 hours",
+    "runtime-guide#1"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 611.6967999842018,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 82,
+  "output_tokens": 21,
+  "model_calls": 1,
+  "tool_calls": 1,
+  "escalations": 0,
+  "model": "qwen2.5:0.5b",
+  "termination": "accepted",
+  "answer": "[runtime-guide#1] The telemetry retention window in the reference lab is 48 hours.",
+  "raw": {
+    "request_id": "1bf48861-1f8a-4822-ba76-1c759df4dff1",
+    "assessment": {
+      "category": "retrieval",
+      "complexity": "low",
+      "complexity_score": 26,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 71,
+      "factors": {
+        "base": 10,
+        "category": 16,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": true,
+      "requires_tool": false,
+      "requires_review": false,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "1bf48861-1f8a-4822-ba76-1c759df4dff1/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_retrieval",
+            "component": "retrieval",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "tool": "local_search"
+            }
+          },
+          {
+            "id": "n3_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n2_retrieval"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "retrieval"
+            }
+          },
+          {
+            "id": "n4_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n3_reasoner"
+            ],
+            "config": {
+              "mode": "deterministic"
+            }
+          },
+          {
+            "id": "n5_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n4_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n6_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n5_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:24:02.444568+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000900006853044033
+          },
+          {
+            "node_id": "n2_retrieval",
+            "at": "2026-12-06T10:24:02.444600+00:00",
+            "component": "retrieval",
+            "duration_ms": 0.8032999467104673
+          },
+          {
+            "node_id": "n3_reasoner",
+            "at": "2026-12-06T10:24:02.445432+00:00",
+            "component": "reasoner",
+            "duration_ms": 489.3721000989899
+          },
+          {
+            "node_id": "n4_verifier",
+            "at": "2026-12-06T10:24:02.934872+00:00",
+            "component": "verifier",
+            "duration_ms": 0.046600005589425564
+          },
+          {
+            "node_id": "n5_confidence",
+            "at": "2026-12-06T10:24:02.934946+00:00",
+            "component": "confidence",
+            "duration_ms": 0.02580008003860712
+          },
+          {
+            "node_id": "n6_final_response",
+            "at": "2026-12-06T10:24:02.934987+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001200009137392044
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "retrieval",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.0222999369725585
+          },
+          {
+            "node_id": "n2_retrieval",
+            "component": "retrieval",
+            "status": "completed",
+            "output": [
+              {
+                "source": "runtime-guide#1",
+                "passage": "The telemetry retention window in the reference lab is 48 hours.",
+                "score": 1.134
+              }
+            ],
+            "error": null,
+            "duration_ms": 0.8144999155774713
+          },
+          {
+            "node_id": "n3_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 489.3948999233544
+          },
+          {
+            "node_id": "n4_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "grounded_quote": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.08950009942054749
+          },
+          {
+            "node_id": "n5_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "grounded_quote": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.03720005042850971
+          },
+          {
+            "node_id": "n6_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.010100076906383038
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "grounded_quote": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "[runtime-guide#1] The telemetry retention window in the reference lab is 48 hours.",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "grounded_quote": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 82,
+        "output_tokens": 21,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 0.599080599960871,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15918,
+        "output_tokens": 331,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 159.40091940003913,
+        "max_cost": null
+      },
+      "reported_input_tokens": 82,
+      "reported_output_tokens": 21,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:24:02.445453+00:00",
+        "status": "success",
+        "input_tokens": 82,
+        "output_tokens": 21,
+        "duration_ms": 489.35490008443594
+      }
+    ],
+    "duration_ms": 599.2681999923661,
+    "retrieval": [
+      {
+        "source": "runtime-guide#1",
+        "passage": "The telemetry retention window in the reference lab is 48 hours.",
+        "score": 1.134
+      }
+    ],
+    "tool": null,
+    "media": null
+  }
+}

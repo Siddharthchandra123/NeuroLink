@@ -1,0 +1,5 @@
+The telemetry retention window in the reference lab is 48 hours.
+The archive worker flushes its queue every 90 seconds.
+The indexer splits documents into passages of 320 tokens with an overlap of 40 tokens.
+The ingestion worker retries a failed document three times before sending it to manual review.
+The reference lab uses port 7340 for its metrics collector.

@@ -1,0 +1,53 @@
+{
+  "category": "verification",
+  "case": "privacy",
+  "path": "fixed",
+  "prompt": "For a privacy review, name two ways to protect access to stored records. Answer in one sentence.",
+  "rubric": [
+    "encrypt|role|authenti|authori|least privilege",
+    "access|permission|encrypt|control"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 1785.829999949783,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 56,
+  "output_tokens": 11,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "Implement strong access controls and encryption for stored records.",
+  "raw": {
+    "id": "chatcmpl-743",
+    "object": "chat.completion",
+    "created": 1796552270,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Implement strong access controls and encryption for stored records."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 56,
+      "prompt_tokens_details": {
+        "cached_tokens": 25
+      },
+      "completion_tokens": 11,
+      "total_tokens": 67
+    }
+  }
+}

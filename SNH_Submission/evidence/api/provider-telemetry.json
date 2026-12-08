@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 26943.025500047952,
+      "error": null
+    },
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 112624.7193000745,
+      "error": null
+    },
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 72652.01039996464,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "category": "verification",
+  "case": "backups",
+  "path": "fixed",
+  "prompt": "For production backup recovery, explain in two sentences how a restore test verifies a backup.",
+  "rubric": [
+    "restor",
+    "integrity|valid|recover|consisten|check"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 3385.905799921602,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 53,
+  "output_tokens": 33,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "A restore test verifies that the backup can be successfully extracted and accessed. It ensures data integrity and recoverability by attempting to restore a backup to a test environment.",
+  "raw": {
+    "id": "chatcmpl-743",
+    "object": "chat.completion",
+    "created": 1796552268,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "A restore test verifies that the backup can be successfully extracted and accessed. It ensures data integrity and recoverability by attempting to restore a backup to a test environment."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 53,
+      "prompt_tokens_details": {
+        "cached_tokens": 52
+      },
+      "completion_tokens": 33,
+      "total_tokens": 86
+    }
+  }
+}

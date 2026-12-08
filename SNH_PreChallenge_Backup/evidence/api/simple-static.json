@@ -1,0 +1,25 @@
+{
+  "id": "chatcmpl-608",
+  "object": "chat.completion",
+  "created": 1796541949,
+  "model": "qwen2.5:7b",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Artificial intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and perform tasks like humans. It involves techniques such as machine learning, natural language processing, and robotics to enable machines to improve their performance based on data and experience. AI aims to create intelligent machines that can perform complex tasks requiring human-like intelligence, such as recognizing speech, solving problems, and making decisions."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 39,
+    "prompt_tokens_details": {
+      "cached_tokens": 38
+    },
+    "completion_tokens": 85,
+    "total_tokens": 124
+  }
+}

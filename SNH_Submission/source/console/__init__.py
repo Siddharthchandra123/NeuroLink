@@ -1,0 +1,1 @@
+"""Local Mission Console."""

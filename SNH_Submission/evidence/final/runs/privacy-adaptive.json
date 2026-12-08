@@ -1,0 +1,323 @@
+{
+  "category": "verification",
+  "case": "privacy",
+  "path": "adaptive",
+  "prompt": "For a privacy review, name two ways to protect access to stored records. Answer in one sentence.",
+  "rubric": [
+    "encrypt|role|authenti|authori|least privilege",
+    "access|permission|encrypt|control"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 2808.708500000648,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 137,
+  "output_tokens": 13,
+  "model_calls": 2,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "accepted",
+  "answer": "Implement strong access controls and encryption for stored records.",
+  "raw": {
+    "request_id": "9dc3669a-f1b6-4c73-97f9-460bf73ad27f",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 18,
+      "risk": "medium",
+      "risk_score": 50,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 96,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 8
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": true,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "9dc3669a-f1b6-4c73-97f9-460bf73ad27f/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:7b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n3_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {
+              "mode": "model review"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:24:19.209255+00:00",
+            "component": "assessment",
+            "duration_ms": 0.00100000761449337
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:24:19.209286+00:00",
+            "component": "reasoner",
+            "duration_ms": 1774.0384000353515
+          },
+          {
+            "node_id": "n3_verifier",
+            "at": "2026-12-06T10:24:20.983394+00:00",
+            "component": "verifier",
+            "duration_ms": 917.5099999411032
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:24:21.900970+00:00",
+            "component": "confidence",
+            "duration_ms": 0.053200055845081806
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:24:21.901049+00:00",
+            "component": "final_response",
+            "duration_ms": 0.0015998957678675652
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "medium"
+            },
+            "error": null,
+            "duration_ms": 0.024000066332519054
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:7b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 1774.0534000331536
+          },
+          {
+            "node_id": "n3_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "sentence_count": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 917.5614999840036
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "sentence_count": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.08880009409040213
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.013499986380338669
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "sentence_count": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "Implement strong access controls and encryption for stored records.",
+      "model": "qwen2.5:7b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "sentence_count": true,
+          "review_passed": true,
+          "topic_overlap": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 137,
+        "output_tokens": 13,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 2.795653700013645,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15863,
+        "output_tokens": 467,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 157.20434629998636,
+        "max_cost": null
+      },
+      "reported_input_tokens": 137,
+      "reported_output_tokens": 13,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:24:19.209301+00:00",
+        "status": "success",
+        "input_tokens": 56,
+        "output_tokens": 11,
+        "duration_ms": 1774.0243999287486
+      },
+      {
+        "role": "review",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:24:20.983438+00:00",
+        "status": "success",
+        "input_tokens": 81,
+        "output_tokens": 2,
+        "duration_ms": 917.3980000196025
+      }
+    ],
+    "duration_ms": 2795.8592999493703,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

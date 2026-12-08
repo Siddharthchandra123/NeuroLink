@@ -1,0 +1,11 @@
+INFO:     Started server process [16008]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+Service exited with code -1
+At E:\NeuroRoute\SNH_Submission\Start-Final.ps1:21 char:23
++     if($LASTEXITCODE){throw "Service exited with code $LASTEXITCODE"}
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Service exited with code -1:String) [], RuntimeException
+    + FullyQualifiedErrorId : Service exited with code -1
+ 

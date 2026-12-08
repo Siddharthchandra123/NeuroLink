@@ -1,0 +1,51 @@
+{
+  "category": "fact",
+  "case": "planet",
+  "path": "fixed",
+  "prompt": "Name the largest planet in our solar system. One word.",
+  "rubric": [
+    "jupiter"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 796.0310999769717,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 48,
+  "output_tokens": 3,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "Jupiter",
+  "raw": {
+    "id": "chatcmpl-978",
+    "object": "chat.completion",
+    "created": 1796552190,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Jupiter"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 48,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 3,
+      "total_tokens": 51
+    }
+  }
+}

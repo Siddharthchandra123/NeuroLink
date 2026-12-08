@@ -1,0 +1,2118 @@
+{
+  "runs": {
+    "capital": {
+      "request_id": "e85698bb-59ab-4953-a0af-3f80630e09b7",
+      "assessment": {
+        "category": "general",
+        "complexity": "low",
+        "complexity_score": 10,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 29,
+        "factors": {
+          "base": 10,
+          "category": 0,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": false,
+        "requires_tool": false,
+        "requires_review": false,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "e85698bb-59ab-4953-a0af-3f80630e09b7/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "model": "qwen2.5:0.5b",
+                "role": "general"
+              }
+            },
+            {
+              "id": "n3_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n2_reasoner"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n4_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n3_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:27:11.824170+00:00",
+              "component": "assessment",
+              "duration_ms": 0.0007998896762728691
+            },
+            {
+              "node_id": "n2_reasoner",
+              "at": "2026-12-06T10:27:11.824197+00:00",
+              "component": "reasoner",
+              "duration_ms": 225.44700000435114
+            },
+            {
+              "node_id": "n3_confidence",
+              "at": "2026-12-06T10:27:12.049705+00:00",
+              "component": "confidence",
+              "duration_ms": 0.05230004899203777
+            },
+            {
+              "node_id": "n4_final_response",
+              "at": "2026-12-06T10:27:12.049801+00:00",
+              "component": "final_response",
+              "duration_ms": 0.002700020559132099
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "general",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.019299914129078388
+            },
+            {
+              "node_id": "n2_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:0.5b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 225.4588999785483
+            },
+            {
+              "node_id": "n3_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.0980000477284193
+            },
+            {
+              "node_id": "n4_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.0241999514400959
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "The capital of India is New Delhi.",
+        "model": "qwen2.5:0.5b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 43,
+          "output_tokens": 9,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "verification_passes": 0,
+          "escalations": 0,
+          "seconds": 0.3258529999293387,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15957,
+          "output_tokens": 343,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 159.67414700007066,
+          "max_cost": null
+        },
+        "reported_input_tokens": 43,
+        "reported_output_tokens": 9,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5:0.5b",
+          "at": "2026-12-06T10:27:11.824209+00:00",
+          "status": "success",
+          "input_tokens": 43,
+          "output_tokens": 9,
+          "duration_ms": 225.43540003243834
+        }
+      ],
+      "duration_ms": 325.9849000023678,
+      "retrieval": null,
+      "tool": null,
+      "media": null
+    },
+    "code": {
+      "request_id": "a6671fa5-3387-4401-a919-fe254467dfcc",
+      "assessment": {
+        "category": "coding",
+        "complexity": "medium",
+        "complexity_score": 40,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 82,
+        "factors": {
+          "base": 10,
+          "category": 30,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": false,
+        "requires_tool": false,
+        "requires_review": true,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 480,
+          "model_calls": 4,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "a6671fa5-3387-4401-a919-fe254467dfcc/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "model": "qwen2.5-coder:3b",
+                "role": "coding"
+              }
+            },
+            {
+              "id": "n3_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n2_reasoner"
+              ],
+              "config": {
+                "mode": "model review"
+              }
+            },
+            {
+              "id": "n4_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n3_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n5_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n4_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:27:18.259367+00:00",
+              "component": "assessment",
+              "duration_ms": 0.001200009137392044
+            },
+            {
+              "node_id": "n2_reasoner",
+              "at": "2026-12-06T10:27:18.259395+00:00",
+              "component": "reasoner",
+              "duration_ms": 3792.8760999348015
+            },
+            {
+              "node_id": "n3_verifier",
+              "at": "2026-12-06T10:27:22.052330+00:00",
+              "component": "verifier",
+              "duration_ms": 1126.5216999454424
+            },
+            {
+              "node_id": "n4_confidence",
+              "at": "2026-12-06T10:27:23.178918+00:00",
+              "component": "confidence",
+              "duration_ms": 0.042400090023875237
+            },
+            {
+              "node_id": "n5_final_response",
+              "at": "2026-12-06T10:27:23.178987+00:00",
+              "component": "final_response",
+              "duration_ms": 0.001700012944638729
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "coding",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.021000043489038944
+            },
+            {
+              "node_id": "n2_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5-coder:3b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 3792.8879000246525
+            },
+            {
+              "node_id": "n3_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "review_passed": true,
+                  "topic_overlap": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 1126.565400045365
+            },
+            {
+              "node_id": "n4_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "review_passed": true,
+                  "topic_overlap": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.07650000043213367
+            },
+            {
+              "node_id": "n5_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.015500001609325409
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "review_passed": true,
+              "topic_overlap": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "```python\ndef is_even(n):\n    return n % 2 == 0\n```",
+        "model": "qwen2.5-coder:3b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 480,
+          "model_calls": 4,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 142,
+          "output_tokens": 22,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "verification_passes": 1,
+          "escalations": 0,
+          "seconds": 5.0264117999468,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15858,
+          "output_tokens": 458,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "verification_passes": 1,
+          "escalations": 1,
+          "seconds": 154.9735882000532,
+          "max_cost": null
+        },
+        "reported_input_tokens": 142,
+        "reported_output_tokens": 22,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5-coder:3b",
+          "at": "2026-12-06T10:27:18.259409+00:00",
+          "status": "success",
+          "input_tokens": 54,
+          "output_tokens": 20,
+          "duration_ms": 3792.8631000686437
+        },
+        {
+          "role": "review",
+          "provider": "ollama",
+          "model": "qwen2.5:7b",
+          "at": "2026-12-06T10:27:22.052372+00:00",
+          "status": "success",
+          "input_tokens": 88,
+          "output_tokens": 2,
+          "duration_ms": 1126.422300003469
+        }
+      ],
+      "duration_ms": 5026.568000088446,
+      "retrieval": null,
+      "tool": null,
+      "media": null
+    },
+    "design": {
+      "request_id": "d63bdd4e-227e-4544-89a3-7b4a125c9ecd",
+      "assessment": {
+        "category": "reasoning",
+        "complexity": "high",
+        "complexity_score": 75,
+        "risk": "medium",
+        "risk_score": 50,
+        "reasoning_depth": 3,
+        "operations": 2,
+        "context_bytes": 139,
+        "factors": {
+          "base": 10,
+          "category": 36,
+          "reasoning_depth": 18,
+          "operations": 3,
+          "context": 0,
+          "risk": 8
+        },
+        "requires_retrieval": false,
+        "requires_tool": false,
+        "requires_review": true,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 480,
+          "model_calls": 4,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "d63bdd4e-227e-4544-89a3-7b4a125c9ecd/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "model": "qwen2.5:7b",
+                "role": "reasoning"
+              }
+            },
+            {
+              "id": "n3_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n2_reasoner"
+              ],
+              "config": {
+                "mode": "model review"
+              }
+            },
+            {
+              "id": "n4_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n3_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n5_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n4_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:27:31.102011+00:00",
+              "component": "assessment",
+              "duration_ms": 0.000700005330145359
+            },
+            {
+              "node_id": "n2_reasoner",
+              "at": "2026-12-06T10:27:31.102039+00:00",
+              "component": "reasoner",
+              "duration_ms": 8336.762399994768
+            },
+            {
+              "node_id": "n3_verifier",
+              "at": "2026-12-06T10:27:39.438862+00:00",
+              "component": "verifier",
+              "duration_ms": 2360.1458000484854
+            },
+            {
+              "node_id": "n4_confidence",
+              "at": "2026-12-06T10:27:41.799072+00:00",
+              "component": "confidence",
+              "duration_ms": 0.05150004290044308
+            },
+            {
+              "node_id": "n5_final_response",
+              "at": "2026-12-06T10:27:41.799145+00:00",
+              "component": "final_response",
+              "duration_ms": 0.001200009137392044
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "reasoning",
+                "risk": "medium"
+              },
+              "error": null,
+              "duration_ms": 0.02089992631226778
+            },
+            {
+              "node_id": "n2_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:7b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 8336.77459997125
+            },
+            {
+              "node_id": "n3_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "review_passed": true,
+                  "topic_overlap": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 2360.1928000571206
+            },
+            {
+              "node_id": "n4_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "review_passed": true,
+                  "topic_overlap": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.08230004459619522
+            },
+            {
+              "node_id": "n5_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.011399970389902592
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "review_passed": true,
+              "topic_overlap": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "1. Idempotent Payment Processing: Ensure payment processing operations are idempotent to handle retries without causing unintended effects.\n2. Retry Mechanism: Implement exponential backoff and circuit breaker patterns to manage retries and prevent overloading the system.\n3. Recovery and Fault Tolerance: Use distributed tracing and logging for monitoring, and employ state replication or snapshots for recovery.",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 480,
+          "model_calls": 4,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 213,
+          "output_tokens": 76,
+          "model_calls": 2,
+          "tool_calls": 0,
+          "verification_passes": 1,
+          "escalations": 0,
+          "seconds": 10.814384500030428,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15787,
+          "output_tokens": 404,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "verification_passes": 1,
+          "escalations": 1,
+          "seconds": 149.18561549996957,
+          "max_cost": null
+        },
+        "reported_input_tokens": 213,
+        "reported_output_tokens": 76,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5:7b",
+          "at": "2026-12-06T10:27:31.102052+00:00",
+          "status": "success",
+          "input_tokens": 62,
+          "output_tokens": 74,
+          "duration_ms": 8336.75079990644
+        },
+        {
+          "role": "review",
+          "provider": "ollama",
+          "model": "qwen2.5:7b",
+          "at": "2026-12-06T10:27:39.438908+00:00",
+          "status": "success",
+          "input_tokens": 151,
+          "output_tokens": 2,
+          "duration_ms": 2359.9984999746084
+        }
+      ],
+      "duration_ms": 10814.56149998121,
+      "retrieval": null,
+      "tool": null,
+      "media": null
+    },
+    "interest": {
+      "request_id": "8c565296-8288-4fa2-bc20-f3070ecb518e",
+      "assessment": {
+        "category": "math",
+        "complexity": "low",
+        "complexity_score": 24,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 71,
+        "factors": {
+          "base": 10,
+          "category": 14,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": false,
+        "requires_tool": true,
+        "requires_review": false,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "8c565296-8288-4fa2-bc20-f3070ecb518e/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_tool_agent",
+              "component": "tool_agent",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "tool": "calculator / unit conversion"
+              }
+            },
+            {
+              "id": "n3_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n2_tool_agent"
+              ],
+              "config": {
+                "model": "qwen2.5:0.5b",
+                "role": "math"
+              }
+            },
+            {
+              "id": "n4_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n3_reasoner"
+              ],
+              "config": {
+                "mode": "deterministic"
+              }
+            },
+            {
+              "id": "n5_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n4_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n6_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n5_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:27:46.710392+00:00",
+              "component": "assessment",
+              "duration_ms": 0.0007998896762728691
+            },
+            {
+              "node_id": "n2_tool_agent",
+              "at": "2026-12-06T10:27:46.710419+00:00",
+              "component": "tool_agent",
+              "duration_ms": 0.8900000248104334
+            },
+            {
+              "node_id": "n3_reasoner",
+              "at": "2026-12-06T10:27:46.711334+00:00",
+              "component": "reasoner",
+              "duration_ms": 447.96330004464835
+            },
+            {
+              "node_id": "n4_verifier",
+              "at": "2026-12-06T10:27:47.159365+00:00",
+              "component": "verifier",
+              "duration_ms": 0.2704999642446637
+            },
+            {
+              "node_id": "n5_confidence",
+              "at": "2026-12-06T10:27:47.159685+00:00",
+              "component": "confidence",
+              "duration_ms": 0.04120008088648319
+            },
+            {
+              "node_id": "n6_final_response",
+              "at": "2026-12-06T10:27:47.159750+00:00",
+              "component": "final_response",
+              "duration_ms": 0.001900014467537403
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "math",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.021699932403862476
+            },
+            {
+              "node_id": "n2_tool_agent",
+              "component": "tool_agent",
+              "status": "completed",
+              "output": {
+                "operation": "annual compound interest earned",
+                "value": 23466.4,
+                "unit": "currency units"
+              },
+              "error": null,
+              "duration_ms": 0.9001999860629439
+            },
+            {
+              "node_id": "n3_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:0.5b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 447.98500009346753
+            },
+            {
+              "node_id": "n4_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "numeric_result": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.32110000029206276
+            },
+            {
+              "node_id": "n5_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "numeric_result": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.06480002775788307
+            },
+            {
+              "node_id": "n6_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.01580000389367342
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "numeric_result": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "23466.4",
+        "model": "qwen2.5:0.5b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "numeric_result": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 94,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "verification_passes": 1,
+          "escalations": 0,
+          "seconds": 0.5433269999921322,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15906,
+          "output_tokens": 344,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "verification_passes": 1,
+          "escalations": 1,
+          "seconds": 159.45667300000787,
+          "max_cost": null
+        },
+        "reported_input_tokens": 94,
+        "reported_output_tokens": 8,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5:0.5b",
+          "at": "2026-12-06T10:27:46.711375+00:00",
+          "status": "success",
+          "input_tokens": 94,
+          "output_tokens": 8,
+          "duration_ms": 447.9265999980271
+        }
+      ],
+      "duration_ms": 543.5249999864027,
+      "retrieval": null,
+      "tool": {
+        "operation": "annual compound interest earned",
+        "value": 23466.4,
+        "unit": "currency units"
+      },
+      "media": null
+    },
+    "knowledge": {
+      "request_id": "3386ace8-7277-4381-b7c8-4c629578de9a",
+      "assessment": {
+        "category": "retrieval",
+        "complexity": "low",
+        "complexity_score": 26,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 71,
+        "factors": {
+          "base": 10,
+          "category": 16,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": true,
+        "requires_tool": false,
+        "requires_review": false,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "3386ace8-7277-4381-b7c8-4c629578de9a/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_retrieval",
+              "component": "retrieval",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "tool": "local_search"
+              }
+            },
+            {
+              "id": "n3_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n2_retrieval"
+              ],
+              "config": {
+                "model": "qwen2.5:0.5b",
+                "role": "retrieval"
+              }
+            },
+            {
+              "id": "n4_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n3_reasoner"
+              ],
+              "config": {
+                "mode": "deterministic"
+              }
+            },
+            {
+              "id": "n5_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n4_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n6_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n5_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:27:54.198703+00:00",
+              "component": "assessment",
+              "duration_ms": 0.000600004568696022
+            },
+            {
+              "node_id": "n2_retrieval",
+              "at": "2026-12-06T10:27:54.198729+00:00",
+              "component": "retrieval",
+              "duration_ms": 0.5876000504940748
+            },
+            {
+              "node_id": "n3_reasoner",
+              "at": "2026-12-06T10:27:54.199342+00:00",
+              "component": "reasoner",
+              "duration_ms": 302.8636999661103
+            },
+            {
+              "node_id": "n4_verifier",
+              "at": "2026-12-06T10:27:54.502265+00:00",
+              "component": "verifier",
+              "duration_ms": 0.07269997149705887
+            },
+            {
+              "node_id": "n5_confidence",
+              "at": "2026-12-06T10:27:54.502375+00:00",
+              "component": "confidence",
+              "duration_ms": 0.03090000245720148
+            },
+            {
+              "node_id": "n6_final_response",
+              "at": "2026-12-06T10:27:54.502425+00:00",
+              "component": "final_response",
+              "duration_ms": 0.001600012183189392
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "retrieval",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.020400038920342922
+            },
+            {
+              "node_id": "n2_retrieval",
+              "component": "retrieval",
+              "status": "completed",
+              "output": [
+                {
+                  "source": "runtime-guide#1",
+                  "passage": "The telemetry retention window in the reference lab is 48 hours.",
+                  "score": 1.134
+                }
+              ],
+              "error": null,
+              "duration_ms": 0.5973000079393387
+            },
+            {
+              "node_id": "n3_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:0.5b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 302.88309999741614
+            },
+            {
+              "node_id": "n4_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.1148000592365861
+            },
+            {
+              "node_id": "n5_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.047900015488266945
+            },
+            {
+              "node_id": "n6_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.0127000967040658
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "grounded_quote": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "[runtime-guide#1] The telemetry retention window in the reference lab is 48 hours.",
+        "model": "qwen2.5:0.5b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "grounded_quote": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 82,
+          "output_tokens": 21,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "verification_passes": 1,
+          "escalations": 0,
+          "seconds": 0.43443309993017465,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15918,
+          "output_tokens": 331,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "verification_passes": 1,
+          "escalations": 1,
+          "seconds": 159.56556690006983,
+          "max_cost": null
+        },
+        "reported_input_tokens": 82,
+        "reported_output_tokens": 21,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5:0.5b",
+          "at": "2026-12-06T10:27:54.199361+00:00",
+          "status": "success",
+          "input_tokens": 82,
+          "output_tokens": 21,
+          "duration_ms": 302.8482999652624
+        }
+      ],
+      "duration_ms": 434.63330005761236,
+      "retrieval": [
+        {
+          "source": "runtime-guide#1",
+          "passage": "The telemetry retention window in the reference lab is 48 hours.",
+          "score": 1.134
+        }
+      ],
+      "tool": null,
+      "media": null
+    },
+    "escalation": {
+      "request_id": "d43aff03-3802-4072-ad12-5442e9959224",
+      "assessment": {
+        "category": "retrieval",
+        "complexity": "low",
+        "complexity_score": 26,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 89,
+        "factors": {
+          "base": 10,
+          "category": 16,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": true,
+        "requires_tool": false,
+        "requires_review": false,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "d43aff03-3802-4072-ad12-5442e9959224/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_retrieval",
+              "component": "retrieval",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "tool": "local_search"
+              }
+            },
+            {
+              "id": "n3_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n2_retrieval"
+              ],
+              "config": {
+                "model": "qwen2.5:0.5b",
+                "role": "retrieval"
+              }
+            },
+            {
+              "id": "n4_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n3_reasoner"
+              ],
+              "config": {
+                "mode": "deterministic"
+              }
+            },
+            {
+              "id": "n5_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n4_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n6_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n5_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:28:01.288392+00:00",
+              "component": "assessment",
+              "duration_ms": 0.000900006853044033
+            },
+            {
+              "node_id": "n2_retrieval",
+              "at": "2026-12-06T10:28:01.288419+00:00",
+              "component": "retrieval",
+              "duration_ms": 0.7539999205619097
+            },
+            {
+              "node_id": "n3_reasoner",
+              "at": "2026-12-06T10:28:01.289210+00:00",
+              "component": "reasoner",
+              "duration_ms": 350.85839999374
+            },
+            {
+              "node_id": "n4_verifier",
+              "at": "2026-12-06T10:28:01.640132+00:00",
+              "component": "verifier",
+              "duration_ms": 0.06559991743415594
+            },
+            {
+              "node_id": "n5_confidence",
+              "at": "2026-12-06T10:28:01.640240+00:00",
+              "component": "confidence",
+              "duration_ms": 0.029300106689333916
+            },
+            {
+              "node_id": "n6_final_response",
+              "at": "2026-12-06T10:28:01.640292+00:00",
+              "component": "final_response",
+              "duration_ms": 0.00100000761449337
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "retrieval",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.021400046534836292
+            },
+            {
+              "node_id": "n2_retrieval",
+              "component": "retrieval",
+              "status": "completed",
+              "output": [
+                {
+                  "source": "runtime-guide#2",
+                  "passage": "The archive worker flushes its queue every 90 seconds.",
+                  "score": 1.414
+                },
+                {
+                  "source": "runtime-guide#5",
+                  "passage": "The reference lab uses port 7340 for its metrics collector.",
+                  "score": 1.061
+                }
+              ],
+              "error": null,
+              "duration_ms": 0.7654000073671341
+            },
+            {
+              "node_id": "n3_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:0.5b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 350.886799977161
+            },
+            {
+              "node_id": "n4_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 0.6667,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": false
+                },
+                "deficiencies": [
+                  "grounded_quote"
+                ],
+                "method": "fraction of applicable checks passed",
+                "verified": false,
+                "action": "revise",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.11169991921633482
+            },
+            {
+              "node_id": "n5_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 0.6667,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": false
+                },
+                "deficiencies": [
+                  "grounded_quote"
+                ],
+                "method": "fraction of applicable checks passed",
+                "verified": false,
+                "action": "revise",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.047999899834394455
+            },
+            {
+              "node_id": "n6_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "revise"
+              },
+              "error": null,
+              "duration_ms": 0.012399978004395962
+            }
+          ],
+          "confidence": {
+            "score": 0.6667,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "grounded_quote": false
+            },
+            "deficiencies": [
+              "grounded_quote"
+            ],
+            "method": "fraction of applicable checks passed",
+            "verified": false,
+            "action": "revise",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        },
+        {
+          "graph_id": "d43aff03-3802-4072-ad12-5442e9959224/2",
+          "nodes": [
+            {
+              "id": "n1_escalation",
+              "component": "escalation",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n1_escalation"
+              ],
+              "config": {
+                "model": "qwen2.5:7b",
+                "role": "retrieval"
+              }
+            },
+            {
+              "id": "n3_verifier",
+              "component": "verifier",
+              "depends_on": [
+                "n2_reasoner"
+              ],
+              "config": {
+                "mode": "deterministic"
+              }
+            },
+            {
+              "id": "n4_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n3_verifier"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n5_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n4_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_escalation",
+              "at": "2026-12-06T10:28:01.640513+00:00",
+              "component": "escalation",
+              "duration_ms": 0.000700005330145359
+            },
+            {
+              "node_id": "n2_reasoner",
+              "at": "2026-12-06T10:28:01.640528+00:00",
+              "component": "reasoner",
+              "duration_ms": 2044.5068000117317
+            },
+            {
+              "node_id": "n3_verifier",
+              "at": "2026-12-06T10:28:03.685094+00:00",
+              "component": "verifier",
+              "duration_ms": 0.05819997750222683
+            },
+            {
+              "node_id": "n4_confidence",
+              "at": "2026-12-06T10:28:03.685185+00:00",
+              "component": "confidence",
+              "duration_ms": 0.0366999302059412
+            },
+            {
+              "node_id": "n5_final_response",
+              "at": "2026-12-06T10:28:03.685241+00:00",
+              "component": "final_response",
+              "duration_ms": 0.001900014467537403
+            }
+          ],
+          "cause": "confidence_escalation",
+          "results": [
+            {
+              "node_id": "n1_escalation",
+              "component": "escalation",
+              "status": "completed",
+              "output": {
+                "failed_checks": [
+                  "grounded_quote"
+                ]
+              },
+              "error": null,
+              "duration_ms": 0.01070008147507906
+            },
+            {
+              "node_id": "n2_reasoner",
+              "component": "reasoner",
+              "status": "completed",
+              "output": {
+                "model": "qwen2.5:7b",
+                "provider": "ollama"
+              },
+              "error": null,
+              "duration_ms": 2044.5183999836445
+            },
+            {
+              "node_id": "n3_verifier",
+              "component": "verifier",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.1020999625325203
+            },
+            {
+              "node_id": "n4_confidence",
+              "component": "confidence",
+              "status": "completed",
+              "output": {
+                "score": 1.0,
+                "factors": {
+                  "nonempty": true,
+                  "complete_generation": true,
+                  "grounded_quote": true
+                },
+                "deficiencies": [],
+                "method": "fraction of applicable checks passed",
+                "verified": true,
+                "action": "accept",
+                "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+              },
+              "error": null,
+              "duration_ms": 0.050999922677874565
+            },
+            {
+              "node_id": "n5_final_response",
+              "component": "final_response",
+              "status": "completed",
+              "output": {
+                "decision": "accept"
+              },
+              "error": null,
+              "duration_ms": 0.01379998866468668
+            }
+          ],
+          "confidence": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true,
+              "grounded_quote": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          }
+        }
+      ],
+      "answer": {
+        "text": "[runtime-guide#2] The archive worker flushes its queue every 90 seconds.",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "grounded_quote": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      },
+      "termination": "accepted",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 352,
+          "model_calls": 3,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 248,
+          "output_tokens": 42,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 2.4940255999099463,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 15752,
+          "output_tokens": 310,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "verification_passes": 0,
+          "escalations": 0,
+          "seconds": 157.50597440009005,
+          "max_cost": null
+        },
+        "reported_input_tokens": 248,
+        "reported_output_tokens": 42,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [
+        {
+          "role": "answer",
+          "provider": "ollama",
+          "model": "qwen2.5:0.5b",
+          "at": "2026-12-06T10:28:01.289231+00:00",
+          "status": "success",
+          "input_tokens": 106,
+          "output_tokens": 22,
+          "duration_ms": 350.8412999799475
+        },
+        {
+          "role": "revision",
+          "provider": "ollama",
+          "model": "qwen2.5:7b",
+          "at": "2026-12-06T10:28:01.640545+00:00",
+          "status": "success",
+          "input_tokens": 142,
+          "output_tokens": 20,
+          "duration_ms": 2044.4911000085995
+        }
+      ],
+      "duration_ms": 2494.1794000333175,
+      "retrieval": [
+        {
+          "source": "runtime-guide#2",
+          "passage": "The archive worker flushes its queue every 90 seconds.",
+          "score": 1.414
+        },
+        {
+          "source": "runtime-guide#5",
+          "passage": "The reference lab uses port 7340 for its metrics collector.",
+          "score": 1.061
+        }
+      ],
+      "tool": null,
+      "media": null
+    },
+    "limit": {
+      "request_id": "4f579c7c-2b7f-4fde-bf0c-cca5758bedce",
+      "assessment": {
+        "category": "general",
+        "complexity": "low",
+        "complexity_score": 10,
+        "risk": "low",
+        "risk_score": 10,
+        "reasoning_depth": 0,
+        "operations": 1,
+        "context_bytes": 29,
+        "factors": {
+          "base": 10,
+          "category": 0,
+          "reasoning_depth": 0,
+          "operations": 0,
+          "context": 0,
+          "risk": 0
+        },
+        "requires_retrieval": false,
+        "requires_tool": false,
+        "requires_review": false,
+        "modalities": [
+          "text"
+        ],
+        "budget": {
+          "input_tokens": 16000,
+          "output_tokens": 512,
+          "model_calls": 0,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        }
+      },
+      "rounds": [
+        {
+          "graph_id": "4f579c7c-2b7f-4fde-bf0c-cca5758bedce/1",
+          "nodes": [
+            {
+              "id": "n1_assessment",
+              "component": "assessment",
+              "depends_on": [],
+              "config": {}
+            },
+            {
+              "id": "n2_reasoner",
+              "component": "reasoner",
+              "depends_on": [
+                "n1_assessment"
+              ],
+              "config": {
+                "model": "qwen2.5:0.5b",
+                "role": "general"
+              }
+            },
+            {
+              "id": "n3_confidence",
+              "component": "confidence",
+              "depends_on": [
+                "n2_reasoner"
+              ],
+              "config": {}
+            },
+            {
+              "id": "n4_final_response",
+              "component": "final_response",
+              "depends_on": [
+                "n3_confidence"
+              ],
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "node_id": "n1_assessment",
+              "at": "2026-12-06T10:28:17.651917+00:00",
+              "component": "assessment",
+              "duration_ms": 0.000700005330145359
+            },
+            {
+              "node_id": "n2_reasoner",
+              "at": "2026-12-06T10:28:17.651945+00:00",
+              "component": "reasoner",
+              "duration_ms": 0.015400000847876072
+            }
+          ],
+          "cause": "initial",
+          "results": [
+            {
+              "node_id": "n1_assessment",
+              "component": "assessment",
+              "status": "completed",
+              "output": {
+                "category": "general",
+                "risk": "low"
+              },
+              "error": null,
+              "duration_ms": 0.021000043489038944
+            },
+            {
+              "node_id": "n2_reasoner",
+              "component": "reasoner",
+              "status": "failed",
+              "output": null,
+              "error": "BudgetStop: model_calls",
+              "duration_ms": 0.030199997127056122
+            }
+          ],
+          "confidence": null
+        }
+      ],
+      "answer": null,
+      "termination": "budget_model_calls",
+      "budget": {
+        "allocated": {
+          "input_tokens": 16000,
+          "output_tokens": 512,
+          "model_calls": 0,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 160,
+          "max_cost": null
+        },
+        "consumed": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "verification_passes": 0,
+          "escalations": 0,
+          "seconds": 0.09416780003812164,
+          "max_cost": null
+        },
+        "remaining": {
+          "input_tokens": 16000,
+          "output_tokens": 512,
+          "model_calls": 0,
+          "tool_calls": 2,
+          "verification_passes": 2,
+          "escalations": 1,
+          "seconds": 159.90583219996188,
+          "max_cost": null
+        },
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "unreported_calls": 0,
+        "monetary_cost": null
+      },
+      "attempts": [],
+      "duration_ms": 94.3531000521034,
+      "retrieval": null,
+      "tool": null,
+      "media": null
+    }
+  },
+  "js_errors": []
+}

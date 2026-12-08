@@ -1,0 +1,53 @@
+{
+  "category": "reasoning",
+  "case": "replicas",
+  "path": "fixed",
+  "prompt": "Compare synchronous and asynchronous replication. Explain the trade-off between write latency and durability in two short sentences.",
+  "rubric": [
+    "synchro",
+    "latency|delay|wait",
+    "durab|loss|lost"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 4264.009099919349,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 56,
+  "output_tokens": 36,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "Synchronous replication ensures write latency is low and provides high durability, but may offer less flexibility. Asynchronous replication offers lower write latency and higher flexibility, but durability is compromised.",
+  "raw": {
+    "id": "chatcmpl-358",
+    "object": "chat.completion",
+    "created": 1796552218,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Synchronous replication ensures write latency is low and provides high durability, but may offer less flexibility. Asynchronous replication offers lower write latency and higher flexibility, but durability is compromised."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 56,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 36,
+      "total_tokens": 92
+    }
+  }
+}

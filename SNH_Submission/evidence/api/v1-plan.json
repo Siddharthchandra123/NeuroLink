@@ -1,0 +1,53 @@
+{
+  "request_id": "snh-route-check",
+  "assessment": {
+    "modalities": [
+      "text"
+    ],
+    "primary_modality": "text",
+    "complexity_score": 43,
+    "complexity": "medium",
+    "risk": "medium",
+    "requires_retrieval": false,
+    "requires_tools": false,
+    "requires_verification": true,
+    "rationale": [
+      "Multi-step or analytical intent detected.",
+      "Multiple technical concepts suggest higher reasoning demand.",
+      "Sensitive or high-impact domain language detected."
+    ]
+  },
+  "nodes": [
+    {
+      "id": "n1_reasoner",
+      "component": "reasoner",
+      "depends_on": [],
+      "config": {
+        "complexity": "medium",
+        "risk": "medium",
+        "latency_preference": "balanced",
+        "cost_preference": "balanced"
+      }
+    },
+    {
+      "id": "n2_verifier",
+      "component": "verifier",
+      "depends_on": [
+        "n1_reasoner"
+      ],
+      "config": {}
+    }
+  ],
+  "estimated_cost_class": "medium",
+  "estimated_latency_class": "medium",
+  "confidence_estimate": 0.6,
+  "explanation": [
+    "Detected modality: text.",
+    "Complexity baseline: medium (43/100).",
+    "Risk classification: medium.",
+    "Deterministic planning only; no external provider was called.",
+    "Multi-step or analytical intent detected.",
+    "Multiple technical concepts suggest higher reasoning demand.",
+    "Sensitive or high-impact domain language detected."
+  ]
+}

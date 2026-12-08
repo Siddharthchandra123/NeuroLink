@@ -1,0 +1,54 @@
+{
+  "category": "coding",
+  "case": "parity",
+  "path": "fixed",
+  "prompt": "Write a Python function is_even(n) that returns a Boolean. Only show the function.",
+  "rubric": [
+    "def is_even\\s*\\(",
+    "return",
+    "%\\s*2|&\\s*1"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5-coder:3b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 2633.8577000424266,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 54,
+  "output_tokens": 20,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```",
+  "raw": {
+    "id": "chatcmpl-837",
+    "object": "chat.completion",
+    "created": 1796552233,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef is_even(n):\n    return n % 2 == 0\n```"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 54,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 20,
+      "total_tokens": 74
+    }
+  }
+}

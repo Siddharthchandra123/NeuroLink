@@ -1,0 +1,320 @@
+{
+  "category": "reasoning",
+  "case": "replicas",
+  "path": "adaptive",
+  "prompt": "Compare synchronous and asynchronous replication. Explain the trade-off between write latency and durability in two short sentences.",
+  "rubric": [
+    "synchro",
+    "latency|delay|wait",
+    "durab|loss|lost"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 7728.501199977472,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 183,
+  "output_tokens": 59,
+  "model_calls": 2,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "accepted",
+  "answer": "Synchronous replication ensures write latency is low but may sacrifice some durability if not all replicas are confirmed to have received the write. Asynchronous replication offers higher durability as writes are confirmed only to the primary replica, but introduces higher write latency due to potential delays in replication to secondary replicas.",
+  "raw": {
+    "request_id": "bec58704-2387-4d9c-8e71-fe87972dac9d",
+    "assessment": {
+      "category": "reasoning",
+      "complexity": "high",
+      "complexity_score": 58,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 1,
+      "operations": 3,
+      "context_bytes": 132,
+      "factors": {
+        "base": 10,
+        "category": 36,
+        "reasoning_depth": 6,
+        "operations": 6,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": true,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "bec58704-2387-4d9c-8e71-fe87972dac9d/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:7b",
+              "role": "reasoning"
+            }
+          },
+          {
+            "id": "n3_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {
+              "mode": "model review"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:16:58.266156+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000900006853044033
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:16:58.266193+00:00",
+            "component": "reasoner",
+            "duration_ms": 5742.871099966578
+          },
+          {
+            "node_id": "n3_verifier",
+            "at": "2026-12-06T10:17:04.009136+00:00",
+            "component": "verifier",
+            "duration_ms": 1876.0034999577329
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:17:05.885201+00:00",
+            "component": "confidence",
+            "duration_ms": 0.04469999112188816
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:17:05.885267+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001200009137392044
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "reasoning",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.026600086130201817
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:7b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 5742.888399981894
+          },
+          {
+            "node_id": "n3_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 1876.0557000059634
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.07499998901039362
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.011400086805224419
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "Synchronous replication ensures write latency is low but may sacrifice some durability if not all replicas are confirmed to have received the write. Asynchronous replication offers higher durability as writes are confirmed only to the primary replica, but introduces higher write latency due to potential delays in replication to secondary replicas.",
+      "model": "qwen2.5:7b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "review_passed": true,
+          "topic_overlap": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 183,
+        "output_tokens": 59,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 7.704028899897821,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15817,
+        "output_tokens": 421,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 152.29597110010218,
+        "max_cost": null
+      },
+      "reported_input_tokens": 183,
+      "reported_output_tokens": 59,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:16:58.266209+00:00",
+        "status": "success",
+        "input_tokens": 56,
+        "output_tokens": 57,
+        "duration_ms": 5742.85810010042
+      },
+      {
+        "role": "review",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:17:04.009187+00:00",
+        "status": "success",
+        "input_tokens": 127,
+        "output_tokens": 2,
+        "duration_ms": 1875.88099995628
+      }
+    ],
+    "duration_ms": 7704.294799943455,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

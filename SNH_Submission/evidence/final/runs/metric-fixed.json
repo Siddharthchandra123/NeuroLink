@@ -1,0 +1,52 @@
+{
+  "category": "math",
+  "case": "metric",
+  "path": "fixed",
+  "prompt": "Convert 3.5 km to m.",
+  "rubric": [
+    "3,?500"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 1040.5083999503404,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 45,
+  "output_tokens": 6,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "3500 m",
+  "raw": {
+    "id": "chatcmpl-304",
+    "object": "chat.completion",
+    "created": 1796552242,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "3500 m"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 45,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 6,
+      "total_tokens": 51
+    }
+  }
+}

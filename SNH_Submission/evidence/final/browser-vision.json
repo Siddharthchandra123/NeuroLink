@@ -1,0 +1,272 @@
+{
+  "request_id": "1188b9dc-a21c-43ab-8a2e-c7d14966e62d",
+  "assessment": {
+    "category": "general",
+    "complexity": "low",
+    "complexity_score": 10,
+    "risk": "low",
+    "risk_score": 10,
+    "reasoning_depth": 0,
+    "operations": 1,
+    "context_bytes": 38,
+    "factors": {
+      "base": 10,
+      "category": 0,
+      "reasoning_depth": 0,
+      "operations": 0,
+      "context": 0,
+      "risk": 0
+    },
+    "requires_retrieval": false,
+    "requires_tool": false,
+    "requires_review": false,
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "budget": {
+      "input_tokens": 16000,
+      "output_tokens": 352,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "verification_passes": 2,
+      "escalations": 1,
+      "seconds": 160,
+      "max_cost": null
+    }
+  },
+  "rounds": [
+    {
+      "graph_id": "1188b9dc-a21c-43ab-8a2e-c7d14966e62d/1",
+      "nodes": [
+        {
+          "id": "n1_assessment",
+          "component": "assessment",
+          "depends_on": [],
+          "config": {}
+        },
+        {
+          "id": "n2_vision",
+          "component": "vision",
+          "depends_on": [
+            "n1_assessment"
+          ],
+          "config": {}
+        },
+        {
+          "id": "n3_reasoner",
+          "component": "reasoner",
+          "depends_on": [
+            "n2_vision"
+          ],
+          "config": {
+            "model": "qwen2.5:0.5b",
+            "role": "general"
+          }
+        },
+        {
+          "id": "n4_confidence",
+          "component": "confidence",
+          "depends_on": [
+            "n3_reasoner"
+          ],
+          "config": {}
+        },
+        {
+          "id": "n5_final_response",
+          "component": "final_response",
+          "depends_on": [
+            "n4_confidence"
+          ],
+          "config": {}
+        }
+      ],
+      "events": [
+        {
+          "node_id": "n1_assessment",
+          "at": "2026-12-06T10:31:52.667290+00:00",
+          "component": "assessment",
+          "duration_ms": 0.0014998950064182281
+        },
+        {
+          "node_id": "n2_vision",
+          "at": "2026-12-06T10:31:52.667328+00:00",
+          "component": "vision",
+          "duration_ms": 23693.85069992859
+        },
+        {
+          "node_id": "n3_reasoner",
+          "at": "2026-12-06T10:32:16.361263+00:00",
+          "component": "reasoner",
+          "duration_ms": 229.12859998177737
+        },
+        {
+          "node_id": "n4_confidence",
+          "at": "2026-12-06T10:32:16.590464+00:00",
+          "component": "confidence",
+          "duration_ms": 0.05589995998889208
+        },
+        {
+          "node_id": "n5_final_response",
+          "at": "2026-12-06T10:32:16.590548+00:00",
+          "component": "final_response",
+          "duration_ms": 0.001900014467537403
+        }
+      ],
+      "cause": "initial",
+      "results": [
+        {
+          "node_id": "n1_assessment",
+          "component": "assessment",
+          "status": "completed",
+          "output": {
+            "category": "general",
+            "risk": "low"
+          },
+          "error": null,
+          "duration_ms": 0.027499976567924023
+        },
+        {
+          "node_id": "n2_vision",
+          "component": "vision",
+          "status": "completed",
+          "output": {
+            "model": "google/vit-base-patch16-224",
+            "task": "ImageNet classification",
+            "label": "Egyptian cat",
+            "softmax": 0.9771642088890076
+          },
+          "error": null,
+          "duration_ms": 23693.86880006641
+        },
+        {
+          "node_id": "n3_reasoner",
+          "component": "reasoner",
+          "status": "completed",
+          "output": {
+            "model": "qwen2.5:0.5b",
+            "provider": "ollama"
+          },
+          "error": null,
+          "duration_ms": 229.19150011148304
+        },
+        {
+          "node_id": "n4_confidence",
+          "component": "confidence",
+          "status": "completed",
+          "output": {
+            "score": 1.0,
+            "factors": {
+              "nonempty": true,
+              "complete_generation": true
+            },
+            "deficiencies": [],
+            "method": "fraction of applicable checks passed",
+            "verified": true,
+            "action": "accept",
+            "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+          },
+          "error": null,
+          "duration_ms": 0.09280000813305378
+        },
+        {
+          "node_id": "n5_final_response",
+          "component": "final_response",
+          "status": "completed",
+          "output": {
+            "decision": "accept"
+          },
+          "error": null,
+          "duration_ms": 0.015300000086426735
+        }
+      ],
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    }
+  ],
+  "answer": {
+    "text": "The main animal in the image is the Egyptian cat.",
+    "model": "qwen2.5:0.5b",
+    "provider": "ollama",
+    "confidence": {
+      "score": 1.0,
+      "factors": {
+        "nonempty": true,
+        "complete_generation": true
+      },
+      "deficiencies": [],
+      "method": "fraction of applicable checks passed",
+      "verified": true,
+      "action": "accept",
+      "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+    }
+  },
+  "termination": "accepted",
+  "budget": {
+    "allocated": {
+      "input_tokens": 16000,
+      "output_tokens": 352,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "verification_passes": 2,
+      "escalations": 1,
+      "seconds": 160,
+      "max_cost": null
+    },
+    "consumed": {
+      "input_tokens": 105,
+      "output_tokens": 12,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "verification_passes": 0,
+      "escalations": 0,
+      "seconds": 24.01968999998644,
+      "max_cost": null
+    },
+    "remaining": {
+      "input_tokens": 15895,
+      "output_tokens": 340,
+      "model_calls": 1,
+      "tool_calls": 2,
+      "verification_passes": 2,
+      "escalations": 1,
+      "seconds": 135.98031000001356,
+      "max_cost": null
+    },
+    "reported_input_tokens": 105,
+    "reported_output_tokens": 12,
+    "unreported_calls": 0,
+    "monetary_cost": null
+  },
+  "attempts": [
+    {
+      "role": "answer",
+      "provider": "ollama",
+      "model": "qwen2.5:0.5b",
+      "at": "2026-12-06T10:32:16.361359+00:00",
+      "status": "success",
+      "input_tokens": 105,
+      "output_tokens": 12,
+      "duration_ms": 229.05680001713336
+    }
+  ],
+  "duration_ms": 24019.843599991873,
+  "retrieval": null,
+  "tool": null,
+  "media": {
+    "model": "google/vit-base-patch16-224",
+    "task": "ImageNet classification",
+    "label": "Egyptian cat",
+    "softmax": 0.9771642088890076
+  }
+}

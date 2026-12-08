@@ -1,0 +1,15 @@
+{
+  "browser": "Google Chrome / Playwright",
+  "capture": "Chrome DevTools Page.startScreencast",
+  "javascript_errors": [],
+  "recorded_live_response_panel": "Provider\nollama\nModel\nqwen2.5:7b\nEnd to end\n9.60 s\nInput tokens\n39\nOutput tokens\n81\nArtificial intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and perform tasks like humans. It involves the development of algorithms and models that enable computers to process and learn from data, recognize patterns, and make decisions with minimal human intervention. AI can be applied in various fields such as healthcare, finance, and entertainment to automate processes and enhance efficiency.",
+  "verified_views": [
+    "overview",
+    "runtime",
+    "ranking",
+    "three requested previews",
+    "medium preview",
+    "generated response",
+    "DAG and telemetry"
+  ]
+}

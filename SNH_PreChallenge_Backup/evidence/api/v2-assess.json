@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "modalities": [
+      "text"
+    ],
+    "primary_modality": "text",
+    "complexity_score": 43,
+    "complexity": "medium",
+    "risk": "medium",
+    "requires_retrieval": false,
+    "requires_tools": false,
+    "requires_verification": true,
+    "rationale": [
+      "Multi-step or analytical intent detected.",
+      "Multiple technical concepts suggest higher reasoning demand.",
+      "Sensitive or high-impact domain language detected."
+    ]
+  },
+  "intelligence": {
+    "intent": "general",
+    "complexity_score": 43,
+    "risk_score": 50,
+    "quality_priority": 60,
+    "latency_priority": 50,
+    "cost_priority": 50,
+    "signals": [
+      "Detected intent: general.",
+      "Primary modality: text.",
+      "Complexity score: 43/100."
+    ],
+    "warnings": []
+  }
+}

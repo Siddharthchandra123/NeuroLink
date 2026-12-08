@@ -1,0 +1,320 @@
+{
+  "category": "verification",
+  "case": "backups",
+  "path": "adaptive",
+  "prompt": "For production backup recovery, explain in two sentences how a restore test verifies a backup.",
+  "rubric": [
+    "restor",
+    "integrity|valid|recover|consisten|check"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 5605.258100084029,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 155,
+  "output_tokens": 37,
+  "model_calls": 2,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "accepted",
+  "answer": "A restore test verifies that the backup can be successfully retrieved and applied to a test environment. Success ensures the backup is intact and recoverable, maintaining data integrity and availability.",
+  "raw": {
+    "request_id": "4b277de0-2736-4439-89d3-788f7d83e4f6",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 24,
+      "risk": "medium",
+      "risk_score": 50,
+      "reasoning_depth": 1,
+      "operations": 1,
+      "context_bytes": 94,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 6,
+        "operations": 0,
+        "context": 0,
+        "risk": 8
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": true,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "4b277de0-2736-4439-89d3-788f7d83e4f6/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:7b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n3_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {
+              "mode": "model review"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:17:39.739432+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000900006853044033
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:17:39.739463+00:00",
+            "component": "reasoner",
+            "duration_ms": 4153.387799975462
+          },
+          {
+            "node_id": "n3_verifier",
+            "at": "2026-12-06T10:17:43.892907+00:00",
+            "component": "verifier",
+            "duration_ms": 1362.1701000956818
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:17:45.255149+00:00",
+            "component": "confidence",
+            "duration_ms": 0.04880002234131098
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:17:45.255237+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001500011421740055
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "medium"
+            },
+            "error": null,
+            "duration_ms": 0.02350006252527237
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:7b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 4153.4014999633655
+          },
+          {
+            "node_id": "n3_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 1362.214699969627
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.09849993512034416
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.014699995517730713
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "A restore test verifies that the backup can be successfully retrieved and applied to a test environment. Success ensures the backup is intact and recoverable, maintaining data integrity and availability.",
+      "model": "qwen2.5:7b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "review_passed": true,
+          "topic_overlap": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 155,
+        "output_tokens": 37,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 5.601029900019057,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15845,
+        "output_tokens": 443,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 154.39897009998094,
+        "max_cost": null
+      },
+      "reported_input_tokens": 155,
+      "reported_output_tokens": 37,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:17:39.739478+00:00",
+        "status": "success",
+        "input_tokens": 53,
+        "output_tokens": 35,
+        "duration_ms": 4153.375399997458
+      },
+      {
+        "role": "review",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:17:43.892943+00:00",
+        "status": "success",
+        "input_tokens": 102,
+        "output_tokens": 2,
+        "duration_ms": 1362.0647999923676
+      }
+    ],
+    "duration_ms": 5601.222599972971,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

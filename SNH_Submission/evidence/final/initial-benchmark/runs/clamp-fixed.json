@@ -1,0 +1,54 @@
+{
+  "category": "coding",
+  "case": "clamp",
+  "path": "fixed",
+  "prompt": "Implement a Python function clamp(x, lo, hi) using min and max. Only show the function.",
+  "rubric": [
+    "def clamp",
+    "min\\(",
+    "max\\("
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5-coder:3b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 3012.6662999391556,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 57,
+  "output_tokens": 23,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "```python\ndef clamp(x, lo, hi):\n    return min(max(x, lo), hi)\n```",
+  "raw": {
+    "id": "chatcmpl-124",
+    "object": "chat.completion",
+    "created": 1796552236,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef clamp(x, lo, hi):\n    return min(max(x, lo), hi)\n```"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 23,
+      "total_tokens": 80
+    }
+  }
+}

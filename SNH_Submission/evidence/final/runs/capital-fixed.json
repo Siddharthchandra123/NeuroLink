@@ -1,0 +1,50 @@
+{
+  "category": "fact",
+  "case": "capital",
+  "path": "fixed",
+  "prompt": "What is the capital of India? Answer in one sentence.",
+  "rubric": [
+    "new delhi"
+  ],
+  "resident_before": [
+    "qwen2.5:0.5b"
+  ],
+  "residency": "cold",
+  "latency_ms": 11289.05969997868,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 48,
+  "output_tokens": 9,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "The capital of India is New Delhi.",
+  "raw": {
+    "id": "chatcmpl-299",
+    "object": "chat.completion",
+    "created": 1796552189,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The capital of India is New Delhi."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 48,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 9,
+      "total_tokens": 57
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "category": "summary",
+  "case": "rail",
+  "path": "fixed",
+  "prompt": "Condense into one sentence: A train leaves York at noon and reaches Leeds at one. Tickets cost ten pounds.",
+  "rubric": [
+    "york",
+    "leeds",
+    "ten|10"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 2976.713699987158,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 59,
+  "output_tokens": 22,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "A train departs York at noon, arrives in Leeds at 1 PM, and costs ten pounds.",
+  "raw": {
+    "id": "chatcmpl-62",
+    "object": "chat.completion",
+    "created": 1796552197,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "A train departs York at noon, arrives in Leeds at 1 PM, and costs ten pounds."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 59,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 22,
+      "total_tokens": 81
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "text": "A model router directs and forwards data packets in a network, determining the best paths for them to travel from source to destination.",
+  "input_tokens": 40,
+  "output_tokens": 26,
+  "latency_ms": 3762.9648000001907,
+  "selection_score": 78,
+  "fallback_count": 0
+}

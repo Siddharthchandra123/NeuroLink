@@ -1,0 +1,53 @@
+{
+  "category": "retrieval",
+  "case": "flush",
+  "path": "fixed",
+  "prompt": "According to the reference lab manual, how often does the archive worker flush its queue?",
+  "rubric": [
+    "90 seconds",
+    "\\[runtime-guide#2\\]"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 4877.368499990553,
+  "quality": 0.5,
+  "success": false,
+  "verified": false,
+  "input_tokens": 145,
+  "output_tokens": 22,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "The archive worker flushes its queue every 90 seconds. [source: runtime-guide#2]",
+  "raw": {
+    "id": "chatcmpl-613",
+    "object": "chat.completion",
+    "created": 1796552255,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The archive worker flushes its queue every 90 seconds. [source: runtime-guide#2]"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 27
+      },
+      "completion_tokens": 22,
+      "total_tokens": 167
+    }
+  }
+}

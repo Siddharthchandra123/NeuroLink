@@ -1,0 +1,18 @@
+{
+  "request_id": "snh-route-check",
+  "intent": "general",
+  "selected_provider": "amd_vllm_worker",
+  "alternatives": [
+    "muse_multimodal",
+    "muse_text",
+    "local_lightweight"
+  ],
+  "score": 90,
+  "requires_human_approval": false,
+  "execution_enabled": false,
+  "rationale": [
+    "Selected amd_vllm_worker using capability fit and request preferences.",
+    "Capability match score: 90/100 (heuristic, not a probability)."
+  ],
+  "warnings": []
+}

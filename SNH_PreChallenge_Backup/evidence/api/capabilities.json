@@ -1,0 +1,64 @@
+{
+  "providers": [
+    {
+      "provider_id": "muse_text",
+      "modalities": [
+        "text",
+        "document"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": true,
+      "supports_retrieval": true,
+      "supports_verification": true,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "available": true
+    },
+    {
+      "provider_id": "muse_multimodal",
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document",
+        "mixed"
+      ],
+      "max_complexity": "high",
+      "supports_tools": true,
+      "supports_retrieval": true,
+      "supports_verification": true,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "available": true
+    },
+    {
+      "provider_id": "local_lightweight",
+      "modalities": [
+        "text",
+        "document"
+      ],
+      "max_complexity": "medium",
+      "supports_tools": false,
+      "supports_retrieval": false,
+      "supports_verification": true,
+      "cost_tier": 1,
+      "latency_tier": 1,
+      "available": true
+    },
+    {
+      "provider_id": "amd_vllm_worker",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": false,
+      "supports_retrieval": false,
+      "supports_verification": true,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "available": true
+    }
+  ],
+  "note": "Registry entries are capability declarations; no provider connectivity is implied."
+}

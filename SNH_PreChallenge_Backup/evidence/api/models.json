@@ -1,0 +1,84 @@
+{
+  "models": [
+    {
+      "model_id": "openai_default",
+      "provider": "openai",
+      "model_name": "gpt-4.1-mini",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": true,
+      "supports_json": true,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "base_url_env": "OPENAI_BASE_URL",
+      "api_key_env": "OPENAI_API_KEY",
+      "enabled": false
+    },
+    {
+      "model_id": "gemini_default",
+      "provider": "gemini",
+      "model_name": "gemini-2.5-flash",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": true,
+      "supports_json": true,
+      "cost_tier": 2,
+      "latency_tier": 1,
+      "base_url_env": "GEMINI_BASE_URL",
+      "api_key_env": "GEMINI_API_KEY",
+      "enabled": false
+    },
+    {
+      "model_id": "anthropic_default",
+      "provider": "anthropic",
+      "model_name": "claude-sonnet-4-5",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": true,
+      "supports_json": true,
+      "cost_tier": 3,
+      "latency_tier": 2,
+      "base_url_env": "ANTHROPIC_BASE_URL",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "enabled": false
+    },
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "model_name": "qwen2.5:7b",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "high",
+      "supports_tools": false,
+      "supports_json": true,
+      "cost_tier": 1,
+      "latency_tier": 3,
+      "base_url_env": "OLLAMA_BASE_URL",
+      "api_key_env": null,
+      "enabled": true
+    },
+    {
+      "model_id": "muse_default",
+      "provider": "muse",
+      "model_name": "muse-default",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "very_high",
+      "supports_tools": true,
+      "supports_json": true,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "base_url_env": "MUSE_BASE_URL",
+      "api_key_env": "MUSE_API_KEY",
+      "enabled": false
+    }
+  ]
+}

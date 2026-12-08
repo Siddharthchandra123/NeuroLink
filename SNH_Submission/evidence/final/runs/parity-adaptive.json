@@ -1,0 +1,320 @@
+{
+  "category": "coding",
+  "case": "parity",
+  "path": "adaptive",
+  "prompt": "Write a Python function is_even(n) that returns a Boolean. Only show the function.",
+  "rubric": [
+    "def is_even\\s*\\(",
+    "return",
+    "%\\s*2|&\\s*1"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "cold",
+  "latency_ms": 4970.259099965915,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 142,
+  "output_tokens": 22,
+  "model_calls": 2,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5-coder:3b",
+  "termination": "accepted",
+  "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```",
+  "raw": {
+    "request_id": "e6915e82-40b0-4f8d-b620-077f20dad9e3",
+    "assessment": {
+      "category": "coding",
+      "complexity": "medium",
+      "complexity_score": 40,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 82,
+      "factors": {
+        "base": 10,
+        "category": 30,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": true,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "e6915e82-40b0-4f8d-b620-077f20dad9e3/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5-coder:3b",
+              "role": "coding"
+            }
+          },
+          {
+            "id": "n3_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {
+              "mode": "model review"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:17:06.015878+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000800006091594696
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:17:06.015904+00:00",
+            "component": "reasoner",
+            "duration_ms": 3764.3311000429094
+          },
+          {
+            "node_id": "n3_verifier",
+            "at": "2026-12-06T10:17:09.780296+00:00",
+            "component": "verifier",
+            "duration_ms": 1086.9168000062928
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:17:10.867283+00:00",
+            "component": "confidence",
+            "duration_ms": 0.038199941627681255
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:17:10.867348+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001600012183189392
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "coding",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.02089992631226778
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5-coder:3b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 3764.343199902214
+          },
+          {
+            "node_id": "n3_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 1086.963600013405
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.07509998977184296
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.013899989426136017
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "```python\ndef is_even(n):\n    return n % 2 == 0\n```",
+      "model": "qwen2.5-coder:3b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "review_passed": true,
+          "topic_overlap": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 142,
+        "output_tokens": 22,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 4.966037000063807,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15858,
+        "output_tokens": 458,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 155.0339629999362,
+        "max_cost": null
+      },
+      "reported_input_tokens": 142,
+      "reported_output_tokens": 22,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5-coder:3b",
+        "at": "2026-12-06T10:17:06.015919+00:00",
+        "status": "success",
+        "input_tokens": 54,
+        "output_tokens": 20,
+        "duration_ms": 3764.317600056529
+      },
+      {
+        "role": "review",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:17:09.780336+00:00",
+        "status": "success",
+        "input_tokens": 88,
+        "output_tokens": 2,
+        "duration_ms": 1086.8150000460446
+      }
+    ],
+    "duration_ms": 4966.237899963744,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

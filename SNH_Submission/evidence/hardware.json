@@ -1,0 +1,12 @@
+﻿{
+    "cpu":  {
+                "Name":  "AMD Ryzen 7 7735HS with Radeon Graphics        ",
+                "NumberOfCores":  8,
+                "NumberOfLogicalProcessors":  16
+            },
+    "ram_bytes":  63722577920,
+    "display":  [
+                    "AMD Radeon(TM) 680M"
+                ],
+    "os":  "Microsoft Windows 11 Pro"
+}

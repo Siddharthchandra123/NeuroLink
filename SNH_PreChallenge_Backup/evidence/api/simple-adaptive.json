@@ -1,0 +1,107 @@
+{
+  "plan": {
+    "request_id": "b59cb6e9-0466-4c90-ae09-da859df2ca57",
+    "assessment": {
+      "modalities": [
+        "text"
+      ],
+      "primary_modality": "text",
+      "complexity_score": 10,
+      "complexity": "low",
+      "risk": "low",
+      "requires_retrieval": false,
+      "requires_tools": false,
+      "requires_verification": false,
+      "rationale": [
+        "No strong complexity signals; use the lightweight baseline path."
+      ]
+    },
+    "nodes": [
+      {
+        "id": "n1_reasoner",
+        "component": "reasoner",
+        "depends_on": [],
+        "config": {
+          "complexity": "low",
+          "risk": "low",
+          "latency_preference": "balanced",
+          "cost_preference": "balanced"
+        }
+      }
+    ],
+    "estimated_cost_class": "low",
+    "estimated_latency_class": "medium",
+    "confidence_estimate": 0.65,
+    "explanation": [
+      "Detected modality: text.",
+      "Complexity baseline: low (10/100).",
+      "Risk classification: low.",
+      "Deterministic planning only; no external provider was called.",
+      "No strong complexity signals; use the lightweight baseline path."
+    ]
+  },
+  "recommendation": {
+    "request_id": "b59cb6e9-0466-4c90-ae09-da859df2ca57",
+    "intent": "explanation",
+    "selected_provider": "amd_vllm_worker",
+    "alternatives": [
+      "muse_multimodal",
+      "muse_text",
+      "local_lightweight"
+    ],
+    "score": 85,
+    "requires_human_approval": false,
+    "execution_enabled": false,
+    "rationale": [
+      "Selected amd_vllm_worker using capability fit and request preferences.",
+      "Capability match score: 85/100 (heuristic, not a probability)."
+    ],
+    "warnings": []
+  },
+  "candidates": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "model": "qwen2.5:7b",
+      "score": 78
+    }
+  ],
+  "status": "completed",
+  "execution": {
+    "request_id": "b59cb6e9-0466-4c90-ae09-da859df2ca57",
+    "status": "completed",
+    "results": [
+      {
+        "node_id": "n1_reasoner",
+        "component": "reasoner",
+        "status": "completed",
+        "output": {
+          "provider": "ollama",
+          "model": "qwen2.5:7b"
+        },
+        "error": null,
+        "duration_ms": 26943.149099941365
+      }
+    ],
+    "total_duration_ms": 26943.218200001866
+  },
+  "attempts": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 26943.025500047952
+    }
+  ],
+  "generation": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "text": "Artificial intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and perform tasks like humans do, including problem-solving, decision-making, and understanding natural language. AI systems can process and learn from large datasets, improve their performance over time, and adapt to new data or situations. This technology is applied in various fields such as healthcare, finance, and automotive, to enhance efficiency and solve complex problems.",
+    "input_tokens": 39,
+    "output_tokens": 91,
+    "latency_ms": 26943.025500047952,
+    "selection_score": 78,
+    "fallback_count": 0
+  },
+  "duration_ms": 26944.012199994177
+}

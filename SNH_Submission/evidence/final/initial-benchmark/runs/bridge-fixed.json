@@ -1,0 +1,53 @@
+{
+  "category": "summary",
+  "case": "bridge",
+  "path": "fixed",
+  "prompt": "Summarize in one sentence: The bridge closed on Tuesday after inspectors found cracks. Buses will use River Road.",
+  "rubric": [
+    "bridge",
+    "crack",
+    "river road"
+  ],
+  "resident_before": [
+    "qwen2.5:0.5b",
+    "qwen2.5:7b"
+  ],
+  "residency": "warm",
+  "latency_ms": 2835.3528999723494,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 60,
+  "output_tokens": 20,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "The bridge closed on Tuesday due to cracks found by inspectors, and buses will use River Road.",
+  "raw": {
+    "id": "chatcmpl-814",
+    "object": "chat.completion",
+    "created": 1796552194,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The bridge closed on Tuesday due to cracks found by inspectors, and buses will use River Road."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 60,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 20,
+      "total_tokens": 80
+    }
+  }
+}

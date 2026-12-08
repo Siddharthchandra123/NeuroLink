@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "model": "qwen2.5:7b",
+      "score": 78
+    }
+  ],
+  "note": "Ranking is heuristic. Configuration checks do not prove live provider availability."
+}

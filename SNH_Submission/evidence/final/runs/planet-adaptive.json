@@ -1,0 +1,267 @@
+{
+  "category": "fact",
+  "case": "planet",
+  "path": "adaptive",
+  "prompt": "Name the largest planet in our solar system. One word.",
+  "rubric": [
+    "jupiter"
+  ],
+  "resident_before": [
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 289.78909994475543,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 48,
+  "output_tokens": 4,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:0.5b",
+  "termination": "accepted",
+  "answer": "Jupiter.",
+  "raw": {
+    "request_id": "f467e66b-480c-4324-96c3-2a55c2a84d44",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 10,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 54,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": false,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "f467e66b-480c-4324-96c3-2a55c2a84d44/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n3_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n4_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n3_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:23:43.473834+00:00",
+            "component": "assessment",
+            "duration_ms": 0.001200009137392044
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:23:43.473867+00:00",
+            "component": "reasoner",
+            "duration_ms": 183.6279999697581
+          },
+          {
+            "node_id": "n3_confidence",
+            "at": "2026-12-06T10:23:43.657550+00:00",
+            "component": "confidence",
+            "duration_ms": 0.17539993859827518
+          },
+          {
+            "node_id": "n4_final_response",
+            "at": "2026-12-06T10:23:43.657759+00:00",
+            "component": "final_response",
+            "duration_ms": 0.00209989957511425
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.02619996666908264
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 183.6422000778839
+          },
+          {
+            "node_id": "n3_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "one_word": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.21319999359548092
+          },
+          {
+            "node_id": "n4_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.017700018361210823
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "one_word": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "Jupiter.",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "one_word": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 48,
+        "output_tokens": 4,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "verification_passes": 0,
+        "escalations": 0,
+        "seconds": 0.277910599950701,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15952,
+        "output_tokens": 348,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 159.7220894000493,
+        "max_cost": null
+      },
+      "reported_input_tokens": 48,
+      "reported_output_tokens": 4,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:23:43.473887+00:00",
+        "status": "success",
+        "input_tokens": 48,
+        "output_tokens": 4,
+        "duration_ms": 183.61029995139688
+      }
+    ],
+    "duration_ms": 278.11109996400774,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

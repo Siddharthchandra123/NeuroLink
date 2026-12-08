@@ -1,0 +1,100 @@
+[
+  [
+    1,
+    "Introduction",
+    "intro",
+    20,
+    "Every AI request is different. So why should every request use the same model? Introducing NeuroRoute. This CPU demonstration follows each request from its first assessment to an answer, a revision, or a documented stop."
+  ],
+  [
+    2,
+    "Challenge",
+    "problem",
+    25,
+    "A fixed pipeline sends every job down the same path. A factual question needs a short answer. A calculation needs a tool that can give an exact result. A document question needs evidence. The challenge asks the system to choose these steps, size its budget, and decide when to stop."
+  ],
+  [
+    3,
+    "Architecture",
+    "architecture",
+    30,
+    "Fast API assesses task type, reasoning depth, risk, and input modality. The planner builds a directed acyclic graph from the required capabilities. Execution can include a local tool, an installed model, or a verification pass. When a check fails, the controller can create another graph with its own execution record. Both rounds draw from the same budget."
+  ],
+  [
+    4,
+    "Model routing",
+    "capital",
+    13,
+    "Start with the capital of India. The console selects the half-billion-parameter Qwen model and shows the answer, elapsed time, and token counts."
+  ],
+  [
+    4,
+    "Model routing",
+    "code",
+    13,
+    "A Python function takes a different route. The installed Qwen Coder model produces the answer. A second model can review the response against the request."
+  ],
+  [
+    4,
+    "Model routing",
+    "design",
+    14,
+    "The distributed payment design goes directly to seven-billion-parameter Qwen. The trace records the answer and the independent review pass, along with their execution times."
+  ],
+  [
+    5,
+    "Retrieval and tools",
+    "interest",
+    17,
+    "For compound interest, the graph adds a restricted calculator. It computes twenty-three thousand four hundred sixty-six point four currency units. The verifier checks the generated answer against that exact result."
+  ],
+  [
+    5,
+    "Retrieval and tools",
+    "knowledge",
+    18,
+    "This question asks about the local runtime guide. NeuroRoute retrieves the relevant passage, gives it to the model, and checks the returned quotation and source identifier. The answer cites the passage that supports it."
+  ],
+  [
+    6,
+    "Confidence",
+    "escalation",
+    30,
+    "An archive question makes the confidence loop visible. The trace shows the initial model, the checks that passed or failed, and any revision. In the benchmark, the first answer failed the grounding check. The seven-billion-parameter model retried, supplied the source, and passed. Confidence here is the fraction of applicable checks passed."
+  ],
+  [
+    6,
+    "Confidence",
+    "fallback",
+    15,
+    "Provider fallback is a separate mechanism. In this recorded test, a loopback endpoint returned a deliberate five oh three. The normal fallback logic then called the real Ollama backup and received an answer."
+  ],
+  [
+    7,
+    "Budget",
+    "limit",
+    25,
+    "Set the maximum number of model calls to zero and execute a factual prompt. Assessment can still run, but the reasoner stops before making an inference call. The trace shows the allocated and consumed budget, and the termination reason. A partially completed request can still return its best available answer."
+  ],
+  [
+    8,
+    "Benchmark",
+    "bench",
+    35,
+    "The comparison uses fourteen prompts per path across seven workload types. Adaptive routing covered every prespecified rubric item. Fixed routing missed one item. Both completed thirteen tasks under their respective success rules. Adaptive median latency was lower, while mean latency and token use were higher. Each path ran once per prompt. See the raw files for model residency, per-task trade-offs, and the failed verification."
+  ],
+  [
+    9,
+    "Conclusion",
+    "vision",
+    14,
+    "An uploaded image adds a real vision node. A local image classifier identifies a cat. The console shows the model output together with the answer."
+  ],
+  [
+    9,
+    "Conclusion",
+    "conclusion",
+    16,
+    "NeuroRoute runs locally on a Windows laptop. The submission includes the source, measured results, and execution traces so you can inspect each decision."
+  ]
+]

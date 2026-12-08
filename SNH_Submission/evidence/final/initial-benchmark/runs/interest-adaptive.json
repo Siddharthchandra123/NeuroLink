@@ -1,0 +1,337 @@
+{
+  "category": "math",
+  "case": "interest",
+  "path": "adaptive",
+  "prompt": "Calculate compound interest on ₹50,000 at 8% annually for five years.",
+  "rubric": [
+    "23,?466\\.4[0-1]"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5-coder:3b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 509.5910000381991,
+  "quality": 0.0,
+  "success": false,
+  "verified": true,
+  "input_tokens": 94,
+  "output_tokens": 8,
+  "model_calls": 1,
+  "tool_calls": 1,
+  "escalations": 0,
+  "model": "qwen2.5:0.5b",
+  "termination": "accepted",
+  "answer": "23466.4",
+  "raw": {
+    "request_id": "e470675f-d377-43e3-ae81-090793064d3a",
+    "assessment": {
+      "category": "math",
+      "complexity": "low",
+      "complexity_score": 24,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 71,
+      "factors": {
+        "base": 10,
+        "category": 14,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": true,
+      "requires_review": false,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "e470675f-d377-43e3-ae81-090793064d3a/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_tool_agent",
+            "component": "tool_agent",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "tool": "calculator / unit conversion"
+            }
+          },
+          {
+            "id": "n3_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n2_tool_agent"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "math"
+            }
+          },
+          {
+            "id": "n4_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n3_reasoner"
+            ],
+            "config": {
+              "mode": "deterministic"
+            }
+          },
+          {
+            "id": "n5_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n4_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n6_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n5_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:17:19.403051+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000900006853044033
+          },
+          {
+            "node_id": "n2_tool_agent",
+            "at": "2026-12-06T10:17:19.403083+00:00",
+            "component": "tool_agent",
+            "duration_ms": 5.003499914892018
+          },
+          {
+            "node_id": "n3_reasoner",
+            "at": "2026-12-06T10:17:19.408162+00:00",
+            "component": "reasoner",
+            "duration_ms": 389.4137000897899
+          },
+          {
+            "node_id": "n4_verifier",
+            "at": "2026-12-06T10:17:19.797660+00:00",
+            "component": "verifier",
+            "duration_ms": 0.22490008268505335
+          },
+          {
+            "node_id": "n5_confidence",
+            "at": "2026-12-06T10:17:19.797922+00:00",
+            "component": "confidence",
+            "duration_ms": 0.03170000854879618
+          },
+          {
+            "node_id": "n6_final_response",
+            "at": "2026-12-06T10:17:19.797975+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001500011421740055
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "math",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.025600078515708447
+          },
+          {
+            "node_id": "n2_tool_agent",
+            "component": "tool_agent",
+            "status": "completed",
+            "output": {
+              "operation": "annual compound interest earned",
+              "value": 23466.4,
+              "unit": "currency units"
+            },
+            "error": null,
+            "duration_ms": 5.023800069466233
+          },
+          {
+            "node_id": "n3_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 389.4697999348864
+          },
+          {
+            "node_id": "n4_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "numeric_result": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.2728999825194478
+          },
+          {
+            "node_id": "n5_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "numeric_result": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.04850002005696297
+          },
+          {
+            "node_id": "n6_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.01409999094903469
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "numeric_result": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "23466.4",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "numeric_result": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 94,
+        "output_tokens": 8,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 0.496262599946931,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15906,
+        "output_tokens": 344,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 159.50373740005307,
+        "max_cost": null
+      },
+      "reported_input_tokens": 94,
+      "reported_output_tokens": 8,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:17:19.408238+00:00",
+        "status": "success",
+        "input_tokens": 94,
+        "output_tokens": 8,
+        "duration_ms": 389.3552999943495
+      }
+    ],
+    "duration_ms": 496.484600007534,
+    "retrieval": null,
+    "tool": {
+      "operation": "annual compound interest earned",
+      "value": 23466.4,
+      "unit": "currency units"
+    },
+    "media": null
+  }
+}

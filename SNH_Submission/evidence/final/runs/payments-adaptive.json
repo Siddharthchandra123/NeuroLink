@@ -1,0 +1,320 @@
+{
+  "category": "reasoning",
+  "case": "payments",
+  "path": "adaptive",
+  "prompt": "Design a fault-tolerant distributed payment processing architecture with idempotency, retry policies and recovery. Give three brief points.",
+  "rubric": [
+    "idempoten",
+    "retry|retries|backoff",
+    "recover|replay|reconcil|log"
+  ],
+  "resident_before": [
+    "qwen2.5:0.5b",
+    "qwen2.5:7b"
+  ],
+  "residency": "warm",
+  "latency_ms": 10865.879100048915,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 213,
+  "output_tokens": 76,
+  "model_calls": 2,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "accepted",
+  "answer": "1. Idempotent Payment Processing: Ensure payment processing operations are idempotent to handle retries without causing multiple charges.\n2. Distributed Retry Mechanism: Implement a distributed retry strategy to manage failed transactions across multiple nodes, reducing single-point failures.\n3. Recovery and Logging: Establish robust recovery procedures and comprehensive logging to monitor, diagnose, and recover from failures efficiently.",
+  "raw": {
+    "request_id": "4592f4fb-1344-469c-aaac-067f01183c3a",
+    "assessment": {
+      "category": "reasoning",
+      "complexity": "high",
+      "complexity_score": 75,
+      "risk": "medium",
+      "risk_score": 50,
+      "reasoning_depth": 3,
+      "operations": 2,
+      "context_bytes": 139,
+      "factors": {
+        "base": 10,
+        "category": 36,
+        "reasoning_depth": 18,
+        "operations": 3,
+        "context": 0,
+        "risk": 8
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": true,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "4592f4fb-1344-469c-aaac-067f01183c3a/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:7b",
+              "role": "reasoning"
+            }
+          },
+          {
+            "id": "n3_verifier",
+            "component": "verifier",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {
+              "mode": "model review"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_verifier"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:16:38.398110+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000600004568696022
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:16:38.398136+00:00",
+            "component": "reasoner",
+            "duration_ms": 8054.546999977902
+          },
+          {
+            "node_id": "n3_verifier",
+            "at": "2026-12-06T10:16:46.452739+00:00",
+            "component": "verifier",
+            "duration_ms": 2712.1609000023454
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:16:49.164968+00:00",
+            "component": "confidence",
+            "duration_ms": 0.07829989772289991
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:16:49.165077+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001900014467537403
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "reasoning",
+              "risk": "medium"
+            },
+            "error": null,
+            "duration_ms": 0.019700033590197563
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:7b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 8054.55829994753
+          },
+          {
+            "node_id": "n3_verifier",
+            "component": "verifier",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 2712.205000105314
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "review_passed": true,
+                "topic_overlap": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.11639995500445366
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.016300007700920105
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "review_passed": true,
+            "topic_overlap": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "1. Idempotent Payment Processing: Ensure payment processing operations are idempotent to handle retries without causing multiple charges.\n2. Distributed Retry Mechanism: Implement a distributed retry strategy to manage failed transactions across multiple nodes, reducing single-point failures.\n3. Recovery and Logging: Establish robust recovery procedures and comprehensive logging to monitor, diagnose, and recover from failures efficiently.",
+      "model": "qwen2.5:7b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "review_passed": true,
+          "topic_overlap": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 480,
+        "model_calls": 4,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 213,
+        "output_tokens": 76,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 1,
+        "escalations": 0,
+        "seconds": 10.852278999984264,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15787,
+        "output_tokens": 404,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 1,
+        "escalations": 1,
+        "seconds": 149.14772100001574,
+        "max_cost": null
+      },
+      "reported_input_tokens": 213,
+      "reported_output_tokens": 76,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:16:38.398148+00:00",
+        "status": "success",
+        "input_tokens": 62,
+        "output_tokens": 74,
+        "duration_ms": 8054.5362998964265
+      },
+      {
+        "role": "review",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "at": "2026-12-06T10:16:46.452784+00:00",
+        "status": "success",
+        "input_tokens": 151,
+        "output_tokens": 2,
+        "duration_ms": 2712.0276000350714
+      }
+    ],
+    "duration_ms": 10852.49840002507,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

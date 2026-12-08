@@ -1,0 +1,265 @@
+{
+  "category": "fact",
+  "case": "capital",
+  "path": "adaptive",
+  "prompt": "What is the capital of India? Answer in one sentence.",
+  "rubric": [
+    "new delhi"
+  ],
+  "resident_before": [],
+  "residency": "cold",
+  "latency_ms": 1286.7389000020921,
+  "quality": 1.0,
+  "success": true,
+  "verified": true,
+  "input_tokens": 48,
+  "output_tokens": 9,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:0.5b",
+  "termination": "accepted",
+  "answer": "The capital of India is New Delhi.",
+  "raw": {
+    "request_id": "87a5e9be-6891-40fe-8858-129d2c436393",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 10,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 53,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": false,
+      "modalities": [
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "87a5e9be-6891-40fe-8858-129d2c436393/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n3_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n2_reasoner"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n4_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n3_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:23:42.177960+00:00",
+            "component": "assessment",
+            "duration_ms": 0.0010998919606208801
+          },
+          {
+            "node_id": "n2_reasoner",
+            "at": "2026-12-06T10:23:42.177996+00:00",
+            "component": "reasoner",
+            "duration_ms": 1166.2031000014395
+          },
+          {
+            "node_id": "n3_confidence",
+            "at": "2026-12-06T10:23:43.344266+00:00",
+            "component": "confidence",
+            "duration_ms": 0.4320000298321247
+          },
+          {
+            "node_id": "n4_final_response",
+            "at": "2026-12-06T10:23:43.344741+00:00",
+            "component": "final_response",
+            "duration_ms": 0.00300002284348011
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.028099981136620045
+          },
+          {
+            "node_id": "n2_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 1166.2210999056697
+          },
+          {
+            "node_id": "n3_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true,
+                "sentence_count": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.4797999281436205
+          },
+          {
+            "node_id": "n4_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.022300053387880325
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true,
+            "sentence_count": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "The capital of India is New Delhi.",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true,
+          "sentence_count": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 48,
+        "output_tokens": 9,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "verification_passes": 0,
+        "escalations": 0,
+        "seconds": 1.2704095999943092,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15952,
+        "output_tokens": 343,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 158.7295904000057,
+        "max_cost": null
+      },
+      "reported_input_tokens": 48,
+      "reported_output_tokens": 9,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:23:42.178013+00:00",
+        "status": "success",
+        "input_tokens": 48,
+        "output_tokens": 9,
+        "duration_ms": 1166.186699992977
+      }
+    ],
+    "duration_ms": 1272.501299972646,
+    "retrieval": null,
+    "tool": null,
+    "media": null
+  }
+}

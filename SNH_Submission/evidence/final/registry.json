@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "model_id": "qwen2.5-coder:3b",
+      "provider": "ollama",
+      "model_name": "qwen2.5-coder:3b",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "high",
+      "supports_tools": false,
+      "supports_json": false,
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "base_url_env": null,
+      "api_key_env": null,
+      "enabled": true,
+      "tasks": [
+        "coding"
+      ],
+      "context_limit": 4096,
+      "verifier": false,
+      "price": null
+    },
+    {
+      "model_id": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "model_name": "qwen2.5:0.5b",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "high",
+      "supports_tools": false,
+      "supports_json": false,
+      "cost_tier": 1,
+      "latency_tier": 2,
+      "base_url_env": null,
+      "api_key_env": null,
+      "enabled": true,
+      "tasks": [
+        "general",
+        "math",
+        "retrieval",
+        "summary"
+      ],
+      "context_limit": 4096,
+      "verifier": false,
+      "price": null
+    },
+    {
+      "model_id": "qwen2.5:7b",
+      "provider": "ollama",
+      "model_name": "qwen2.5:7b",
+      "modalities": [
+        "text"
+      ],
+      "max_complexity": "high",
+      "supports_tools": false,
+      "supports_json": false,
+      "cost_tier": 3,
+      "latency_tier": 2,
+      "base_url_env": null,
+      "api_key_env": null,
+      "enabled": true,
+      "tasks": [
+        "reasoning",
+        "verification",
+        "general"
+      ],
+      "context_limit": 4096,
+      "verifier": true,
+      "price": null
+    }
+  ],
+  "tools": [
+    "calculator",
+    "unit_conversion",
+    "local_search"
+  ],
+  "monetary_cost": null
+}

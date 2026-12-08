@@ -1,0 +1,152 @@
+{
+  "count": 18,
+  "category_correct": 18,
+  "complexity_correct": 16,
+  "limitations": "Small manually labeled smoke set; complexity labels are judgments, not calibrated external ground truth.",
+  "rows": [
+    {
+      "prompt": "Who painted The Starry Night?",
+      "expected_category": "general",
+      "expected_complexity": "low",
+      "actual_category": "general",
+      "actual_complexity": "low",
+      "score": 10
+    },
+    {
+      "prompt": "Give the chemical symbol for helium.",
+      "expected_category": "general",
+      "expected_complexity": "low",
+      "actual_category": "general",
+      "actual_complexity": "low",
+      "score": 10
+    },
+    {
+      "prompt": "Describe how fog forms.",
+      "expected_category": "general",
+      "expected_complexity": "low",
+      "actual_category": "general",
+      "actual_complexity": "low",
+      "score": 10
+    },
+    {
+      "prompt": "Condense the passage about river erosion.",
+      "expected_category": "summary",
+      "expected_complexity": "low",
+      "actual_category": "summary",
+      "actual_complexity": "low",
+      "score": 19
+    },
+    {
+      "prompt": "Recap this meeting transcript in two sentences.",
+      "expected_category": "summary",
+      "expected_complexity": "low",
+      "actual_category": "summary",
+      "actual_complexity": "low",
+      "score": 19
+    },
+    {
+      "prompt": "Write a short abstract for this biology report.",
+      "expected_category": "summary",
+      "expected_complexity": "low",
+      "actual_category": "summary",
+      "actual_complexity": "low",
+      "score": 19
+    },
+    {
+      "prompt": "Implement an iterator in JavaScript.",
+      "expected_category": "coding",
+      "expected_complexity": "medium",
+      "actual_category": "coding",
+      "actual_complexity": "medium",
+      "score": 40
+    },
+    {
+      "prompt": "Debug a Python function that yields duplicate IDs.",
+      "expected_category": "coding",
+      "expected_complexity": "medium",
+      "actual_category": "coding",
+      "actual_complexity": "medium",
+      "score": 40
+    },
+    {
+      "prompt": "Write a SQL query grouping orders by city.",
+      "expected_category": "coding",
+      "expected_complexity": "medium",
+      "actual_category": "coding",
+      "actual_complexity": "medium",
+      "score": 40
+    },
+    {
+      "prompt": "Design distributed job recovery with retries and idempotent operations.",
+      "expected_category": "reasoning",
+      "expected_complexity": "high",
+      "actual_category": "reasoning",
+      "actual_complexity": "high",
+      "score": 67
+    },
+    {
+      "prompt": "Prove the sum of the first n odd numbers is n squared.",
+      "expected_category": "reasoning",
+      "expected_complexity": "high",
+      "actual_category": "reasoning",
+      "actual_complexity": "medium",
+      "score": 52
+    },
+    {
+      "prompt": "Compare isolation policies across concurrent database transactions.",
+      "expected_category": "reasoning",
+      "expected_complexity": "high",
+      "actual_category": "reasoning",
+      "actual_complexity": "medium",
+      "score": 52
+    },
+    {
+      "prompt": "Evaluate (54 - 7) / 2.",
+      "expected_category": "math",
+      "expected_complexity": "low",
+      "actual_category": "math",
+      "actual_complexity": "low",
+      "score": 24
+    },
+    {
+      "prompt": "Convert 48 h to min.",
+      "expected_category": "math",
+      "expected_complexity": "low",
+      "actual_category": "math",
+      "actual_complexity": "low",
+      "score": 24
+    },
+    {
+      "prompt": "Compute the area of a rectangle with sides twelve and seven.",
+      "expected_category": "math",
+      "expected_complexity": "low",
+      "actual_category": "math",
+      "actual_complexity": "low",
+      "score": 27
+    },
+    {
+      "prompt": "According to the handbook, where is the admin console?",
+      "expected_category": "retrieval",
+      "expected_complexity": "low",
+      "actual_category": "retrieval",
+      "actual_complexity": "low",
+      "score": 26
+    },
+    {
+      "prompt": "Check the technical document for its shipment limit.",
+      "expected_category": "retrieval",
+      "expected_complexity": "low",
+      "actual_category": "retrieval",
+      "actual_complexity": "low",
+      "score": 26
+    },
+    {
+      "prompt": "Find the retention interval in the runtime guide.",
+      "expected_category": "retrieval",
+      "expected_complexity": "low",
+      "actual_category": "retrieval",
+      "actual_complexity": "low",
+      "score": 26
+    }
+  ]
+}

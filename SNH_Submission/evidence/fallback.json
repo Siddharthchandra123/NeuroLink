@@ -1,0 +1,30 @@
+{
+  "setup": "Isolated process. Primary is a loopback HTTP 503 fixture. Backup is real Ollama.",
+  "prompt": "In one short sentence, explain why a routing system uses a fallback.",
+  "attempts": [
+    {
+      "model_id": "controlled_primary",
+      "provider": "openai",
+      "status": "failure",
+      "latency_ms": 286.7941999575123,
+      "error": "openai HTTP 503: Controlled fallback test"
+    },
+    {
+      "model_id": "local_backup",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 2464.118800009601,
+      "error": null
+    }
+  ],
+  "generation": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "text": "A routing system uses a fallback to ensure continuous service availability by providing an alternative path when the primary route fails.",
+    "input_tokens": 43,
+    "output_tokens": 23,
+    "latency_ms": 2464.118800009601,
+    "selection_score": 78,
+    "fallback_count": 1
+  }
+}

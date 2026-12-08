@@ -1,0 +1,157 @@
+﻿scenario,prompt,request_id,status,complexity,complexity_score,risk,required_capabilities,provider,model,routing_explanation,recommendation,candidates,input_tokens,output_tokens,end_to_end_ms,backend_ms,provider_ms,attempts,fallback_count,response
+simple,What is artificial intelligence? Explain in three sentences.,b59cb6e9-0466-4c90-ae09-da859df2ca57,completed,low,10,low,"[""reasoner""]",ollama,qwen2.5:7b,"[""No strong complexity signals; use the lightweight baseline path.""]","{""request_id"": ""b59cb6e9-0466-4c90-ae09-da859df2ca57"", ""intent"": ""explanation"", ""selected_provider"": ""amd_vllm_worker"", ""alternatives"": [""muse_multimodal"", ""muse_text"", ""local_lightweight""], ""score"": 85, ""requires_human_approval"": false, ""execution_enabled"": false, ""rationale"": [""Selected amd_vllm_worker using capability fit and request preferences."", ""Capability match score: 85/100 (heuristic, not a probability).""], ""warnings"": []}","[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""model"": ""qwen2.5:7b"", ""score"": 78}]",39,91,26987.512500025332,26944.012199994177,26943.025500047952,"[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""status"": ""success"", ""latency_ms"": 26943.025500047952}]",0,"Artificial intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and perform tasks like humans do, including problem-solving, decision-making, and understanding natural language. AI systems can process and learn from large datasets, improve their performance over time, and adapt to new data or situations. This technology is applied in various fields such as healthcare, finance, and automotive, to enhance efficiency and solve complex problems."
+reasoning,"Design a fault-tolerant distributed payment processing system with idempotency, retry policies and failure recovery.",903818d5-491a-434d-815a-c6f7155ec2c4,completed,low,28,low,"[""reasoner""]",ollama,qwen2.5:7b,"[""Multi-step or analytical intent detected.""]","{""request_id"": ""903818d5-491a-434d-815a-c6f7155ec2c4"", ""intent"": ""general"", ""selected_provider"": ""amd_vllm_worker"", ""alternatives"": [""muse_multimodal"", ""muse_text"", ""local_lightweight""], ""score"": 85, ""requires_human_approval"": false, ""execution_enabled"": false, ""rationale"": [""Selected amd_vllm_worker using capability fit and request preferences."", ""Capability match score: 85/100 (heuristic, not a probability).""], ""warnings"": []}","[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""model"": ""qwen2.5:7b"", ""score"": 78}]",51,1029,112665.98859999795,112625.36750000436,112624.7193000745,"[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""status"": ""success"", ""latency_ms"": 112624.7193000745}]",0,"Designing a fault-tolerant distributed payment processing system with idempotency, retry policies, and failure recovery involves several key components and strategies. Here's a high-level overview of how you can design such a system:
+
+### 1. System Architecture
+
+#### 1.1 Distributed Payment Processing
+- **Payment Orchestrator**: Acts as the central hub that coordinates payment processing across multiple services.
+- **Payment Service**: Handles the actual payment processing logic.
+- **Database**: Stores transaction records and handles idempotency checks.
+- **Notification Service**: Sends notifications to customers (e.g., via email or SMS) about payment status.
+
+#### 1.2 Idempotency
+- **Payment ID Generation**: Each payment request should be uniquely identified by a payment ID.
+- **Transaction Table**: In the database, maintain a transaction table that records the payment status. This table should have columns like `payment_id`, `status`, and `timestamp`.
+
+### 2. Idempotency Implementation
+
+#### 2.1 Idempotent Payment API
+- **API Design**: Ensure the payment API is idempotent, meaning that making the same request multiple times has the same effect as making it once.
+- **API Gateway**: Use an API gateway to handle idempotency at the gateway level. This can involve storing the request in a cache or database.
+
+#### 2.2 Database Implementation
+- **Database Schema**: Design a schema that allows you to check if a payment has already been processed.
+  ```sql
+  CREATE TABLE transactions (
+    id SERIAL PRIMARY KEY,
+    payment_id UUID NOT NULL,
+    status VARCHAR NOT NULL,
+    created_at TIMESTAMP NOT NULL
+  );
+  ```
+- **Idempotency Check**: Before processing a payment, check if it has already been processed by querying the `transactions` table.
+
+### 3. Retry Policies
+
+#### 3.1 Retry Logic
+- **Retry Mechanism**: Implement a retry mechanism for failed requests. This can be done using an exponential backoff strategy.
+- **Retryable Operations**: Mark operations that are prone to transient failures as retryable. For example, network requests or database operations.
+
+#### 3.2 Retry Logic Implementation
+- **Payment Service**: Implement retry logic in the payment service.
+  ```python
+  from time import sleep
+  import requests
+
+  def process_payment(payment_data):
+      for attempt in range(max_attempts):
+          try:
+              response = requests.post(payment_api_url, json=payment_data)
+              response.raise_for_status()
+              return response.json()
+          except requests.RequestException as e:
+              if attempt < max_attempts - 1:
+                  sleep(2 ** attempt)
+              else:
+                  raise
+  ```
+
+### 4. Failure Recovery
+
+#### 4.1 Eventual Consistency
+- **Eventual Consistency**: Ensure that the system eventually reaches a consistent state, even if temporary inconsistencies occur.
+- **Distributed Transactions**: Use distributed transactions to ensure consistency across multiple services.
+
+#### 4.2 Failure Detection and Recovery
+- **Health Checks**: Implement health checks for all services involved in the payment process.
+- **Service Discovery**: Use a service discovery mechanism to ensure that the system can dynamically recover from failures.
+- **Failover Strategy**: Implement a failover strategy to automatically switch to a backup service if the primary service fails.
+
+#### 4.3 Logging and Monitoring
+- **Logging**: Implement comprehensive logging to capture all payment-related events.
+- **Monitoring**: Use monitoring tools to track the health and performance of the system. This can include metrics like response time, error rates, and throughput.
+
+### 5. Example Flow
+
+1. **Payment Request**: Customer initiates a payment request through the API.
+2. **Idempotency Check**: Payment ID is checked against the transaction table.
+3. **Payment Processing**: If not already processed, the payment is processed.
+4. **Retry Logic**: If the payment fails, it is retried according to the retry policy.
+5. **Failure Recovery**: If a service fails, the system automatically switches to a backup service.
+6. **Notification**: Customer is notified of the payment status.
+7. **Logging and Monitoring**: All actions are logged and monitored for performance and error analysis.
+
+### 6. Technologies and Tools
+
+- **API Gateway**: AWS API Gateway, Kong, or Nginx
+- **Database**: PostgreSQL, MySQL, or a distributed database like Cassandra
+- **Message Queue**: RabbitMQ, Kafka, or Amazon SQS
+- **Service Discovery**: Consul, Eureka, or Kubernetes Service Discovery
+- **Monitoring**: Prometheus, Grafana, or AWS CloudWatch
+- **Logging**: ELK Stack, Splunk, or AWS CloudWatch Logs
+
+### Conclusion
+
+By implementing idempotency, retry policies, and failure recovery mechanisms, you can create a robust and fault-tolerant distributed payment processing system. This design ensures that even in the face of failures, the system can continue to process payments reliably and maintain the integrity of the payment records."
+coding,Implement a thread-safe LRU cache in Python and explain its time and space complexity.,d57d4f89-1458-4355-be48-96912f368c9c,completed,low,28,low,"[""reasoner""]",ollama,qwen2.5:7b,"[""Multi-step or analytical intent detected.""]","{""request_id"": ""d57d4f89-1458-4355-be48-96912f368c9c"", ""intent"": ""implementation"", ""selected_provider"": ""amd_vllm_worker"", ""alternatives"": [""muse_multimodal"", ""muse_text"", ""local_lightweight""], ""score"": 85, ""requires_human_approval"": false, ""execution_enabled"": false, ""rationale"": [""Selected amd_vllm_worker using capability fit and request preferences."", ""Capability match score: 85/100 (heuristic, not a probability).""], ""warnings"": []}","[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""model"": ""qwen2.5:7b"", ""score"": 78}]",46,703,72693.66230000742,72652.52450003754,72652.01039996464,"[{""model_id"": ""ollama_default"", ""provider"": ""ollama"", ""status"": ""success"", ""latency_ms"": 72652.01039996464}]",0,"Certainly! Below is an implementation of a thread-safe LRU (Least Recently Used) cache in Python using the `queue.Queue` and `threading.Lock` classes from the `threading` module. The LRU cache will ensure that the least recently used items are removed when the cache reaches its capacity. The `Lock` object will be used to ensure thread safety.
+
+```python
+import collections
+from threading import Lock
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = collections.OrderedDict()
+        self.lock = Lock()
+
+    def get(self, key: int) -> int:
+        with self.lock:
+            if key in self.cache:
+                self.cache.move_to_end(key)
+                return self.cache[key]
+            return -1
+
+    def put(self, key: int, value: int) -> None:
+        with self.lock:
+            if key in self.cache:
+                self.cache.move_to_end(key)
+            self.cache[key] = value
+            if len(self.cache) > self.capacity:
+                self.cache.popitem(last=False)
+
+# Example usage
+cache = LRUCache(2)
+cache.put(1, 1)
+cache.put(2, 2)
+print(cache.get(1))       # returns 1
+cache.put(3, 3)           # evicts key 2
+print(cache.get(2))       # returns -1 (not found)
+cache.put(4, 4)           # evicts key 1
+print(cache.get(1))       # returns -1 (not found)
+print(cache.get(3))       # returns 3
+print(cache.get(4))       # returns 4
+```
+
+### Explanation
+
+- **LRUCache Class**:
+  - **Initialization**: The `__init__` method initializes the cache with a given capacity and sets up an `OrderedDict` to maintain the order of access and a `Lock` object for thread safety.
+  - **Get Method**: The `get` method checks if the key exists in the cache. If it does, the key is moved to the end (most recently used) of the `OrderedDict` to indicate its usage. If the key does not exist, `-1` is returned.
+  - **Put Method**: The `put` method inserts or updates a key-value pair. If the key already exists, it is moved to the end. If the cache exceeds its capacity, the least recently used item (the first item in the `OrderedDict`) is removed.
+
+### Thread Safety
+
+- The `Lock` object is used to ensure that only one thread can access the cache at a time. This prevents race conditions and ensures that the operations are thread-safe.
+
+### Time Complexity
+
+- **Get Operation**: O(1) - Accessing an item in the `OrderedDict` and moving it to the end is a constant time operation.
+- **Put Operation**: O(1) - Adding or updating an item in the `OrderedDict` and removing the least recently used item are also constant time operations.
+
+### Space Complexity
+
+- The space complexity is O(capacity), where `capacity` is the maximum number of items that the cache can hold. This is because the `OrderedDict` stores up to `capacity` items at any given time.
+
+This implementation ensures that the cache behaves as an LRU cache and maintains thread safety."

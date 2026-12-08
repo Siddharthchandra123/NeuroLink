@@ -1,0 +1,20 @@
+﻿{
+    "backend_python":  "Python 3.13.11",
+    "backend_packages":  "{\u0027fastapi\u0027: \u00270.165.0\u0027, \u0027httpx\u0027: \u00270.28.1\u0027, \u0027uvicorn\u0027: \u00270.54.0\u0027, \u0027pydantic\u0027: \u00272.14.4\u0027, \u0027pytest\u0027: \u00279.2.0\u0027}",
+    "ollama":  "ollama version is 0.40.18",
+    "ffmpeg":  "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "browser":  "158.0.8127.37",
+    "obs":  "33.0.1",
+    "docker":  "Docker version 29.9.3, build 5457199",
+    "frontend_health":  {
+                            "status":  "ok",
+                            "service":  "neuroroute-core",
+                            "version":  "0.1.0"
+                        },
+    "backend_health":  {
+                           "status":  "ok",
+                           "service":  "neuroroute-core",
+                           "version":  "0.1.0"
+                       },
+    "sampled_at":  "2026-12-06T13:03:25.2956246+05:30"
+}

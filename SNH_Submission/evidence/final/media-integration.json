@@ -1,0 +1,546 @@
+{
+  "image/png": {
+    "request_id": "dae9ee59-c30b-4968-89e9-fd0c8eb7d2d8",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 10,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 38,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": false,
+      "modalities": [
+        "image",
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "dae9ee59-c30b-4968-89e9-fd0c8eb7d2d8/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_vision",
+            "component": "vision",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n3_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n2_vision"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_reasoner"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:26:33.450002+00:00",
+            "component": "assessment",
+            "duration_ms": 0.001100008375942707
+          },
+          {
+            "node_id": "n2_vision",
+            "at": "2026-12-06T10:26:33.450037+00:00",
+            "component": "vision",
+            "duration_ms": 24153.114499989897
+          },
+          {
+            "node_id": "n3_reasoner",
+            "at": "2026-12-06T10:26:57.603209+00:00",
+            "component": "reasoner",
+            "duration_ms": 487.658099969849
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:26:58.090937+00:00",
+            "component": "confidence",
+            "duration_ms": 0.0467000063508749
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:26:58.091011+00:00",
+            "component": "final_response",
+            "duration_ms": 0.001400010660290718
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.02610008232295513
+          },
+          {
+            "node_id": "n2_vision",
+            "component": "vision",
+            "status": "completed",
+            "output": {
+              "model": "google/vit-base-patch16-224",
+              "task": "ImageNet classification",
+              "label": "Egyptian cat",
+              "softmax": 0.9771642088890076
+            },
+            "error": null,
+            "duration_ms": 24153.130599996075
+          },
+          {
+            "node_id": "n3_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 487.69640002865344
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.08730008266866207
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.01309998333454132
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "The main animal in the image is the Egyptian cat.",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 105,
+        "output_tokens": 12,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 0,
+        "escalations": 0,
+        "seconds": 24.735091499984264,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15895,
+        "output_tokens": 340,
+        "model_calls": 1,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 135.26490850001574,
+        "max_cost": null
+      },
+      "reported_input_tokens": 105,
+      "reported_output_tokens": 12,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:26:57.603256+00:00",
+        "status": "success",
+        "input_tokens": 105,
+        "output_tokens": 12,
+        "duration_ms": 487.6197000266984
+      }
+    ],
+    "duration_ms": 24735.249800025485,
+    "retrieval": null,
+    "tool": null,
+    "media": {
+      "model": "google/vit-base-patch16-224",
+      "task": "ImageNet classification",
+      "label": "Egyptian cat",
+      "softmax": 0.9771642088890076
+    }
+  },
+  "audio/wav": {
+    "request_id": "d636aace-8bf9-40f5-b770-4c3e6de86524",
+    "assessment": {
+      "category": "general",
+      "complexity": "low",
+      "complexity_score": 10,
+      "risk": "low",
+      "risk_score": 10,
+      "reasoning_depth": 0,
+      "operations": 1,
+      "context_bytes": 25,
+      "factors": {
+        "base": 10,
+        "category": 0,
+        "reasoning_depth": 0,
+        "operations": 0,
+        "context": 0,
+        "risk": 0
+      },
+      "requires_retrieval": false,
+      "requires_tool": false,
+      "requires_review": false,
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "budget": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      }
+    },
+    "rounds": [
+      {
+        "graph_id": "d636aace-8bf9-40f5-b770-4c3e6de86524/1",
+        "nodes": [
+          {
+            "id": "n1_assessment",
+            "component": "assessment",
+            "depends_on": [],
+            "config": {}
+          },
+          {
+            "id": "n2_audio",
+            "component": "audio",
+            "depends_on": [
+              "n1_assessment"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n3_reasoner",
+            "component": "reasoner",
+            "depends_on": [
+              "n2_audio"
+            ],
+            "config": {
+              "model": "qwen2.5:0.5b",
+              "role": "general"
+            }
+          },
+          {
+            "id": "n4_confidence",
+            "component": "confidence",
+            "depends_on": [
+              "n3_reasoner"
+            ],
+            "config": {}
+          },
+          {
+            "id": "n5_final_response",
+            "component": "final_response",
+            "depends_on": [
+              "n4_confidence"
+            ],
+            "config": {}
+          }
+        ],
+        "events": [
+          {
+            "node_id": "n1_assessment",
+            "at": "2026-12-06T10:30:09.860964+00:00",
+            "component": "assessment",
+            "duration_ms": 0.000800006091594696
+          },
+          {
+            "node_id": "n2_audio",
+            "at": "2026-12-06T10:30:09.860996+00:00",
+            "component": "audio",
+            "duration_ms": 39659.14690005593
+          },
+          {
+            "node_id": "n3_reasoner",
+            "at": "2026-12-06T10:30:49.520243+00:00",
+            "component": "reasoner",
+            "duration_ms": 519.8148000054061
+          },
+          {
+            "node_id": "n4_confidence",
+            "at": "2026-12-06T10:30:50.040130+00:00",
+            "component": "confidence",
+            "duration_ms": 0.3880999283865094
+          },
+          {
+            "node_id": "n5_final_response",
+            "at": "2026-12-06T10:30:50.040560+00:00",
+            "component": "final_response",
+            "duration_ms": 0.003300025127828121
+          }
+        ],
+        "cause": "initial",
+        "results": [
+          {
+            "node_id": "n1_assessment",
+            "component": "assessment",
+            "status": "completed",
+            "output": {
+              "category": "general",
+              "risk": "low"
+            },
+            "error": null,
+            "duration_ms": 0.024900073185563087
+          },
+          {
+            "node_id": "n2_audio",
+            "component": "audio",
+            "status": "completed",
+            "output": {
+              "model": "openai/whisper-large-v3-turbo",
+              "task": "English transcription",
+              "text": "Start with the capital of India. The console selects the half billion parameter QEN model and shows the answer, elapsed time, and token counts.",
+              "decoder_tokens": 32
+            },
+            "error": null,
+            "duration_ms": 39659.172800020315
+          },
+          {
+            "node_id": "n3_reasoner",
+            "component": "reasoner",
+            "status": "completed",
+            "output": {
+              "model": "qwen2.5:0.5b",
+              "provider": "ollama"
+            },
+            "error": null,
+            "duration_ms": 519.8709999676794
+          },
+          {
+            "node_id": "n4_confidence",
+            "component": "confidence",
+            "status": "completed",
+            "output": {
+              "score": 1.0,
+              "factors": {
+                "nonempty": true,
+                "complete_generation": true
+              },
+              "deficiencies": [],
+              "method": "fraction of applicable checks passed",
+              "verified": true,
+              "action": "accept",
+              "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+            },
+            "error": null,
+            "duration_ms": 0.4319000290706754
+          },
+          {
+            "node_id": "n5_final_response",
+            "component": "final_response",
+            "status": "completed",
+            "output": {
+              "decision": "accept"
+            },
+            "error": null,
+            "duration_ms": 0.024600070901215076
+          }
+        ],
+        "confidence": {
+          "score": 1.0,
+          "factors": {
+            "nonempty": true,
+            "complete_generation": true
+          },
+          "deficiencies": [],
+          "method": "fraction of applicable checks passed",
+          "verified": true,
+          "action": "accept",
+          "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+        }
+      }
+    ],
+    "answer": {
+      "text": "The speaker said: \"Start with the capital of India.\"",
+      "model": "qwen2.5:0.5b",
+      "provider": "ollama",
+      "confidence": {
+        "score": 1.0,
+        "factors": {
+          "nonempty": true,
+          "complete_generation": true
+        },
+        "deficiencies": [],
+        "method": "fraction of applicable checks passed",
+        "verified": true,
+        "action": "accept",
+        "scope": "Available checks only; factual correctness of open-domain responses is uncalibrated."
+      }
+    },
+    "termination": "accepted",
+    "budget": {
+      "allocated": {
+        "input_tokens": 16000,
+        "output_tokens": 352,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 160,
+        "max_cost": null
+      },
+      "consumed": {
+        "input_tokens": 110,
+        "output_tokens": 45,
+        "model_calls": 2,
+        "tool_calls": 0,
+        "verification_passes": 0,
+        "escalations": 0,
+        "seconds": 40.41682739998214,
+        "max_cost": null
+      },
+      "remaining": {
+        "input_tokens": 15890,
+        "output_tokens": 307,
+        "model_calls": 1,
+        "tool_calls": 2,
+        "verification_passes": 2,
+        "escalations": 1,
+        "seconds": 119.58317260001786,
+        "max_cost": null
+      },
+      "reported_input_tokens": 110,
+      "reported_output_tokens": 13,
+      "unreported_calls": 0,
+      "monetary_cost": null
+    },
+    "attempts": [
+      {
+        "role": "answer",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "at": "2026-12-06T10:30:49.520317+00:00",
+        "status": "success",
+        "input_tokens": 110,
+        "output_tokens": 13,
+        "duration_ms": 519.7570000309497
+      }
+    ],
+    "duration_ms": 40418.66379999556,
+    "retrieval": null,
+    "tool": null,
+    "media": {
+      "model": "openai/whisper-large-v3-turbo",
+      "task": "English transcription",
+      "text": "Start with the capital of India. The console selects the half billion parameter QEN model and shows the answer, elapsed time, and token counts.",
+      "decoder_tokens": 32
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-06T07:22:36.247601+00:00",
+      "event_type": "mission_execution",
+      "request_id": "b59cb6e9-0466-4c90-ae09-da859df2ca57",
+      "payload": {
+        "status": "completed",
+        "duration_ms": 26944.012199994177
+      }
+    },
+    {
+      "timestamp": "2026-12-06T07:24:28.918621+00:00",
+      "event_type": "mission_execution",
+      "request_id": "903818d5-491a-434d-815a-c6f7155ec2c4",
+      "payload": {
+        "status": "completed",
+        "duration_ms": 112625.36750000436
+      }
+    },
+    {
+      "timestamp": "2026-12-06T07:25:41.615601+00:00",
+      "event_type": "mission_execution",
+      "request_id": "d57d4f89-1458-4355-be48-96912f368c9c",
+      "payload": {
+        "status": "completed",
+        "duration_ms": 72652.52450003754
+      }
+    }
+  ]
+}

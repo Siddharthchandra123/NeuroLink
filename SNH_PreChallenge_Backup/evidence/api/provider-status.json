@@ -1,0 +1,39 @@
+{
+  "providers": [
+    {
+      "model_id": "openai_default",
+      "provider": "openai",
+      "configured": false,
+      "enabled": false,
+      "note": "Configuration check only; no network health probe performed."
+    },
+    {
+      "model_id": "gemini_default",
+      "provider": "gemini",
+      "configured": false,
+      "enabled": false,
+      "note": "Configuration check only; no network health probe performed."
+    },
+    {
+      "model_id": "anthropic_default",
+      "provider": "anthropic",
+      "configured": false,
+      "enabled": false,
+      "note": "Configuration check only; no network health probe performed."
+    },
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "configured": true,
+      "enabled": true,
+      "note": "Configuration check only; no network health probe performed."
+    },
+    {
+      "model_id": "muse_default",
+      "provider": "muse",
+      "configured": false,
+      "enabled": false,
+      "note": "Configuration check only; no network health probe performed."
+    }
+  ]
+}

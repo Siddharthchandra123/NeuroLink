@@ -1,0 +1,53 @@
+{
+  "category": "reasoning",
+  "case": "payments",
+  "path": "fixed",
+  "prompt": "Design a fault-tolerant distributed payment processing architecture with idempotency, retry policies and recovery. Give three brief points.",
+  "rubric": [
+    "idempoten",
+    "retry|retries|backoff",
+    "recover|replay|reconcil|log"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b"
+  ],
+  "residency": "warm",
+  "latency_ms": 4719.311999971978,
+  "quality": 1.0,
+  "success": true,
+  "verified": false,
+  "input_tokens": 62,
+  "output_tokens": 47,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "1. Implement idempotent payment processing to ensure transactions are processed only once.\n2. Use a distributed queue system with retry mechanisms to handle transient failures.\n3. Employ a recovery strategy with state synchronization to maintain consistency across nodes.",
+  "raw": {
+    "id": "chatcmpl-819",
+    "object": "chat.completion",
+    "created": 1796552213,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "1. Implement idempotent payment processing to ensure transactions are processed only once.\n2. Use a distributed queue system with retry mechanisms to handle transient failures.\n3. Employ a recovery strategy with state synchronization to maintain consistency across nodes."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 62,
+      "prompt_tokens_details": {
+        "cached_tokens": 61
+      },
+      "completion_tokens": 47,
+      "total_tokens": 109
+    }
+  }
+}

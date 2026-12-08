@@ -1,0 +1,53 @@
+{
+  "category": "retrieval",
+  "case": "retention",
+  "path": "fixed",
+  "prompt": "According to the runtime guide, what is the telemetry retention window?",
+  "rubric": [
+    "48 hours",
+    "\\[runtime-guide#1\\]"
+  ],
+  "resident_before": [
+    "qwen2.5:7b",
+    "qwen2.5:0.5b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 2677.186100045219,
+  "quality": 0.5,
+  "success": false,
+  "verified": false,
+  "input_tokens": 103,
+  "output_tokens": 24,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "The telemetry retention window in the reference lab is 48 hours. [source] identifier: runtime-guide#1",
+  "raw": {
+    "id": "chatcmpl-80",
+    "object": "chat.completion",
+    "created": 1796552250,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The telemetry retention window in the reference lab is 48 hours. [source] identifier: runtime-guide#1"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 103,
+      "prompt_tokens_details": {
+        "cached_tokens": 97
+      },
+      "completion_tokens": 24,
+      "total_tokens": 127
+    }
+  }
+}

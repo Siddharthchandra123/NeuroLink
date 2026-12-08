@@ -1,0 +1,107 @@
+{
+  "plan": {
+    "request_id": "d57d4f89-1458-4355-be48-96912f368c9c",
+    "assessment": {
+      "modalities": [
+        "text"
+      ],
+      "primary_modality": "text",
+      "complexity_score": 28,
+      "complexity": "low",
+      "risk": "low",
+      "requires_retrieval": false,
+      "requires_tools": false,
+      "requires_verification": false,
+      "rationale": [
+        "Multi-step or analytical intent detected."
+      ]
+    },
+    "nodes": [
+      {
+        "id": "n1_reasoner",
+        "component": "reasoner",
+        "depends_on": [],
+        "config": {
+          "complexity": "low",
+          "risk": "low",
+          "latency_preference": "balanced",
+          "cost_preference": "balanced"
+        }
+      }
+    ],
+    "estimated_cost_class": "low",
+    "estimated_latency_class": "medium",
+    "confidence_estimate": 0.65,
+    "explanation": [
+      "Detected modality: text.",
+      "Complexity baseline: low (28/100).",
+      "Risk classification: low.",
+      "Deterministic planning only; no external provider was called.",
+      "Multi-step or analytical intent detected."
+    ]
+  },
+  "recommendation": {
+    "request_id": "d57d4f89-1458-4355-be48-96912f368c9c",
+    "intent": "implementation",
+    "selected_provider": "amd_vllm_worker",
+    "alternatives": [
+      "muse_multimodal",
+      "muse_text",
+      "local_lightweight"
+    ],
+    "score": 85,
+    "requires_human_approval": false,
+    "execution_enabled": false,
+    "rationale": [
+      "Selected amd_vllm_worker using capability fit and request preferences.",
+      "Capability match score: 85/100 (heuristic, not a probability)."
+    ],
+    "warnings": []
+  },
+  "candidates": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "model": "qwen2.5:7b",
+      "score": 78
+    }
+  ],
+  "status": "completed",
+  "execution": {
+    "request_id": "d57d4f89-1458-4355-be48-96912f368c9c",
+    "status": "completed",
+    "results": [
+      {
+        "node_id": "n1_reasoner",
+        "component": "reasoner",
+        "status": "completed",
+        "output": {
+          "provider": "ollama",
+          "model": "qwen2.5:7b"
+        },
+        "error": null,
+        "duration_ms": 72652.0870999666
+      }
+    ],
+    "total_duration_ms": 72652.13219996076
+  },
+  "attempts": [
+    {
+      "model_id": "ollama_default",
+      "provider": "ollama",
+      "status": "success",
+      "latency_ms": 72652.01039996464
+    }
+  ],
+  "generation": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "text": "Certainly! Below is an implementation of a thread-safe LRU (Least Recently Used) cache in Python using the `queue.Queue` and `threading.Lock` classes from the `threading` module. The LRU cache will ensure that the least recently used items are removed when the cache reaches its capacity. The `Lock` object will be used to ensure thread safety.\n\n```python\nimport collections\nfrom threading import Lock\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = collections.OrderedDict()\n        self.lock = Lock()\n\n    def get(self, key: int) -> int:\n        with self.lock:\n            if key in self.cache:\n                self.cache.move_to_end(key)\n                return self.cache[key]\n            return -1\n\n    def put(self, key: int, value: int) -> None:\n        with self.lock:\n            if key in self.cache:\n                self.cache.move_to_end(key)\n            self.cache[key] = value\n            if len(self.cache) > self.capacity:\n                self.cache.popitem(last=False)\n\n# Example usage\ncache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\nprint(cache.get(1))       # returns 1\ncache.put(3, 3)           # evicts key 2\nprint(cache.get(2))       # returns -1 (not found)\ncache.put(4, 4)           # evicts key 1\nprint(cache.get(1))       # returns -1 (not found)\nprint(cache.get(3))       # returns 3\nprint(cache.get(4))       # returns 4\n```\n\n### Explanation\n\n- **LRUCache Class**:\n  - **Initialization**: The `__init__` method initializes the cache with a given capacity and sets up an `OrderedDict` to maintain the order of access and a `Lock` object for thread safety.\n  - **Get Method**: The `get` method checks if the key exists in the cache. If it does, the key is moved to the end (most recently used) of the `OrderedDict` to indicate its usage. If the key does not exist, `-1` is returned.\n  - **Put Method**: The `put` method inserts or updates a key-value pair. If the key already exists, it is moved to the end. If the cache exceeds its capacity, the least recently used item (the first item in the `OrderedDict`) is removed.\n\n### Thread Safety\n\n- The `Lock` object is used to ensure that only one thread can access the cache at a time. This prevents race conditions and ensures that the operations are thread-safe.\n\n### Time Complexity\n\n- **Get Operation**: O(1) - Accessing an item in the `OrderedDict` and moving it to the end is a constant time operation.\n- **Put Operation**: O(1) - Adding or updating an item in the `OrderedDict` and removing the least recently used item are also constant time operations.\n\n### Space Complexity\n\n- The space complexity is O(capacity), where `capacity` is the maximum number of items that the cache can hold. This is because the `OrderedDict` stores up to `capacity` items at any given time.\n\nThis implementation ensures that the cache behaves as an LRU cache and maintains thread safety.",
+    "input_tokens": 46,
+    "output_tokens": 703,
+    "latency_ms": 72652.01039996464,
+    "selection_score": 78,
+    "fallback_count": 0
+  },
+  "duration_ms": 72652.52450003754
+}

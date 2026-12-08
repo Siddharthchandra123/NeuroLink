@@ -1,0 +1,52 @@
+{
+  "category": "math",
+  "case": "interest",
+  "path": "fixed",
+  "prompt": "Calculate compound interest on ₹50,000 at 8% annually for five years.",
+  "rubric": [
+    "23,?466\\.40?(?!\\d)"
+  ],
+  "resident_before": [
+    "qwen2.5:0.5b",
+    "qwen2.5:7b",
+    "qwen2.5-coder:3b"
+  ],
+  "residency": "warm",
+  "latency_ms": 1689.0308000147343,
+  "quality": 0.0,
+  "success": false,
+  "verified": false,
+  "input_tokens": 56,
+  "output_tokens": 11,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "escalations": 0,
+  "model": "qwen2.5:7b",
+  "termination": "stop",
+  "answer": "₹29,333.44",
+  "raw": {
+    "id": "chatcmpl-695",
+    "object": "chat.completion",
+    "created": 1796552241,
+    "model": "qwen2.5:7b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "₹29,333.44"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 56,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      },
+      "completion_tokens": 11,
+      "total_tokens": 67
+    }
+  }
+}
