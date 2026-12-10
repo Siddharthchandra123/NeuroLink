@@ -1,0 +1,6 @@
+[submodule "integrations/muse-nova"]
+	path = integrations/muse-nova
+	url = https://github.com/Siddharthchandra123/Meta-Muse-Studio.git
+[submodule "integrations/amd-ai-factory"]
+	path = integrations/amd-ai-factory
+	url = https://github.com/Siddharthchandra123/AMD-AI-Factory.git
